@@ -66,7 +66,7 @@ fn store_bytes(fixture: &Fixture) -> Vec<u8> {
 }
 
 #[test]
-fn the_handshake_lists_the_upstream_tools_and_the_graph() {
+fn the_handshake_lists_exactly_the_three_upstream_tools() {
     let fixture = fixture("handshake");
     let mut client = Client::start(&args(&fixture));
 
@@ -102,13 +102,8 @@ fn the_handshake_lists_the_upstream_tools_and_the_graph() {
         .collect();
     assert_eq!(
         names,
-        vec![
-            "read_receipts",
-            "verify_chain",
-            "append_receipt",
-            "read_graph"
-        ],
-        "the upstream's three, and the graph"
+        vec!["read_receipts", "verify_chain", "append_receipt"],
+        "the upstream's three, in order"
     );
 }
 

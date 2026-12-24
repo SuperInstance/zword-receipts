@@ -21,10 +21,10 @@ fi
 work=$(mktemp -d)
 cd "$work"
 
-# The server is run with --no-graph: the upstream's own client checks
-# that the server offers exactly its three tools, and the graph is additive.
+# The server runs with its default surface: the upstream's own three tools.
+# The graph is additive and stays off until it is asked for, so the upstream's
+# client never meets a tool it does not know.
 RECEIPTS_SERVER_CMD="$server" \
-RECEIPTS_SERVER_ARGS="--no-graph" \
 EXPECT_SERVER_NAME=zword-receipts-mcp \
 MCP_RECEIPT_SECRET=zword-receipts-interop-secret \
 exec node "$here/client-demo.upstream.mjs"

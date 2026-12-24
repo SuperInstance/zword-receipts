@@ -263,11 +263,14 @@ impl Server {
         if !loaded.rows.is_empty() {
             return Ok(());
         }
+        // The demo receipts name the binary and the sweep they came from, the
+        // way the layer's own receipts do: a row that names nothing is a row
+        // the graph cannot address, and the demo should not be one.
         let bodies = [
             json!({"kind": "receipt.chain.genesis", "ts": "2026-12-24T00:00:00Z", "note": "the receipt chain of this run was opened", "alg": "qmr1"}),
-            json!({"kind": "result.function", "ts": "2026-12-24T00:00:00Z", "actor": "zword", "address": "0x1bc", "claim": "a function was swept", "refs": ["zword"]}),
-            json!({"kind": "result.function", "ts": "2026-12-24T00:00:00Z", "actor": "zword", "address": "0x1f4", "claim": "a function was swept", "refs": ["zword"]}),
-            json!({"kind": "result.blindspot", "ts": "2026-12-24T00:00:00Z", "actor": "zword", "gap": "unexplored_ranges", "claim": "the run could not see these bytes", "refs": ["zword"]}),
+            json!({"kind": "result.function", "ts": "2026-12-24T00:00:00Z", "actor": "zword", "binary_id": "demo-binary", "sweep_id": "demo-sweep", "address": "0x1bc", "claim": "a function was swept", "refs": ["zword"]}),
+            json!({"kind": "result.function", "ts": "2026-12-24T00:00:00Z", "actor": "zword", "binary_id": "demo-binary", "sweep_id": "demo-sweep", "address": "0x1f4", "claim": "a function was swept", "refs": ["zword"]}),
+            json!({"kind": "result.blindspot", "ts": "2026-12-24T00:00:00Z", "actor": "zword", "binary_id": "demo-binary", "sweep_id": "demo-sweep", "gap": "unexplored_ranges", "claim": "the run could not see these bytes", "refs": ["zword"]}),
             json!({"kind": "receipt.chain.checkpoint", "ts": "2026-12-24T00:00:00Z", "actor": "zword-receipts-mcp", "claim": "the chain is open for append", "refs": ["zword-receipts"]}),
         ];
         let mut prev = GENESIS_PREV.to_string();

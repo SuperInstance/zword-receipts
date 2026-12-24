@@ -92,9 +92,10 @@ verify, append and **index** over stdio JSON-RPC 2.0, with no SDK. It holds
 two chains, and a verification row is written to its own chain, never to the
 chain being verified.
 
-Its `read_graph` tool serves the graph above: one edge per asserted fact,
-every edge naming the receipt behind it, and the answer says what it cost — a
-hop from the node it names, or a walk of the whole index.
+Its `read_graph` tool (offered with `--graph`, the way the upstream
+versions its own extra tools) serves the graph above: one edge per asserted
+fact, every edge naming the receipt behind it, and the answer says what it
+cost — a hop from the node it names, or a walk of the whole index.
 
 ## The CellLedger bridge
 

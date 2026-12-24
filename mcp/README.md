@@ -7,7 +7,7 @@ The protocol is the contract, and the protocol is small. The tool names, the
 shapes and the error codes are the upstream's (`quilt-mcp-receipts`): this
 server is an implementation of that surface, not a reinterpretation of it.
 
-## The four tools
+## The tools
 
 | tool | verb | semantics |
 |---|---|---|
@@ -59,9 +59,11 @@ this server hands it out and **says what the answer cost**:
 - **It can hand over the index.** With `{"index": true}` the whole
   `graph-1` document comes back, so a client can carry it and query it itself.
 
-The graph is **additive**. A server that has to present the upstream's exact
-three-tool surface runs with `--no-graph`, and the interoperability check
-runs that way — the upstream's own client never meets a tool it does not know.
+The graph is **additive, and versioned the way the upstream versions its
+own extra tools** (its `--qmr2`): the default surface is the upstream's exact
+three, and `--graph` (or `GRAPH=1`) adds the fourth. The interoperability
+check runs the default, so the upstream's own client never meets a tool it does
+not know, and no assertion of it was weakened.
 
 ## The two chains, and the law
 
@@ -81,8 +83,8 @@ it is checked, not asserted.
 # for a sealed one
 zword-receipts-mcp --key producer.key.pem --store store.jsonl --own own-chain.jsonl
 
-# the upstream's exact three-tool surface, without the graph
-zword-receipts-mcp --key producer.key.pem --no-graph
+# the graph tool as well, on top of the upstream's three
+zword-receipts-mcp --key producer.key.pem --graph
 
 # point an MCP client at it
 ```json

@@ -78,6 +78,8 @@ fn a_second_process_verifies_a_published_subject_and_leaves_it_untouched() {
         dir.join("store.jsonl").display().to_string(),
         "--own".to_string(),
         own_path.display().to_string(),
+        // The graph is additive: it is asked for, not assumed.
+        "--graph".to_string(),
     ];
     let mut client = Client::start(&args);
 

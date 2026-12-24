@@ -72,6 +72,7 @@ impl Fixture {
             self.store.display().to_string(),
             "--own".to_string(),
             self.dir.join("own.jsonl").display().to_string(),
+            "--graph".to_string(),
         ]
     }
 
@@ -314,8 +315,11 @@ fn the_graph_tool_is_advertised_and_can_be_turned_off() {
         "the upstream three, and the graph"
     );
 
+    // The default surface is the upstream's three: the graph is additive and
+    // stays off until it is asked for, the way the upstream versions its own
+    // extra tools.
     let mut args = fixture.args();
-    args.push("--no-graph".to_string());
+    args.retain(|a| a != "--graph");
     let mut client = Client::start(&args);
     let listed = client.request("tools/list", json!({}));
     let names: Vec<String> = listed["result"]["tools"]

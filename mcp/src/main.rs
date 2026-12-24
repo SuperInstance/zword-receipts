@@ -47,7 +47,7 @@ fn usage() {
   --secret  the shared secret, instead of a key file
   --trust   the trust store: a map of fingerprint to public key PEM, or a list of signers
   --demo    seed five sample receipts into an empty run chain
-  --no-graph offer the upstream's exact three tools, and not the graph"
+  --graph   offer the graph tool, on top of the upstream's three"
     );
 }
 
@@ -67,7 +67,7 @@ impl Options {
                 return Err(format!("unexpected argument '{arg}'"));
             }
             let name = arg.trim_start_matches("--").to_string();
-            if matches!(name.as_str(), "demo" | "help" | "no-graph") {
+            if matches!(name.as_str(), "demo" | "help" | "graph") {
                 flags.insert(name);
                 index += 1;
                 continue;
@@ -174,7 +174,10 @@ fn run() -> Result<(), String> {
         id_alg,
         sig_alg,
         secret,
-        graph: !options.has("no-graph"),
+        // The graph is additive, and it is versioned the way the upstream
+        // versions its own extra tools: off by default, so the upstream's
+        // surface is exactly what it says, and on with the flag (or GRAPH=1).
+        graph: options.has("graph") || graph_env(),
     };
 
     server.open_own_chain()?;
@@ -189,6 +192,15 @@ fn run() -> Result<(), String> {
         server.own_path.display()
     );
     protocol::serve(&server)
+}
+
+/// Is the graph turned on in the environment? The upstream turns its own
+/// extra tools on the same way (QMR2=1).
+fn graph_env() -> bool {
+    match std::env::var("GRAPH") {
+        Ok(value) => !value.is_empty() && value != "0",
+        Err(_) => false,
+    }
 }
 
 fn load_key(path: &str) -> Result<SigningKey, String> {
