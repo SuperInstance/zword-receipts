@@ -13,7 +13,7 @@ license = "MIT"
 readme = "README.md"
 keywords = ["receipt", "chain", "provenance", "verification", "zword"]
 categories = ["encoding", "development-tools::debugging", "data-structures"]
-include = ["src/**/*", "spec/**/*", "vectors/**/*", "conformance/**/*", "README.md", "LICENSE"]
+include = ["src/**/*", "tests/**/*", "spec/**/*", "vectors/**/*", "conformance/**/*", "README.md", "LICENSE"]
 
 [dependencies]
 serde = { version = "1", features = ["derive"] }
