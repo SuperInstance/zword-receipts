@@ -23,7 +23,7 @@ use zword_receipts::dialect::SigningKey;
 use crate::server::Server;
 
 const SERVER_NAME: &str = "zword-receipts-mcp";
-const SERVER_VERSION: &str = "0.1.0";
+const SERVER_VERSION: &str = "0.2.0";
 
 fn main() -> ExitCode {
     match run() {
@@ -39,14 +39,15 @@ fn usage() {
     eprintln!(
         "usage:
   zword-receipts-mcp --key <pem|secret> [--store <path>] [--own <path>] [--trust <path>]
-                      [--id-alg sha256|fnv1a64-canary] [--demo] [--name <name>]
+                      [--id-alg sha256|fnv1a64-canary] [--demo] [--no-graph] [--name <name>]
 
   --store   the run chain: the chain of the run being exposed (default store.jsonl)
   --own     the organ own chain: where the verification rows go (default own-chain.jsonl)
   --key     the servers own key: a PKCS8 PEM (open chains) or a raw secret (sealed chains)
   --secret  the shared secret, instead of a key file
   --trust   the trust store: a map of fingerprint to public key PEM, or a list of signers
-  --demo    seed five sample receipts into an empty run chain"
+  --demo    seed five sample receipts into an empty run chain
+  --no-graph offer the upstream's exact three tools, and not the graph"
     );
 }
 
@@ -66,7 +67,7 @@ impl Options {
                 return Err(format!("unexpected argument '{arg}'"));
             }
             let name = arg.trim_start_matches("--").to_string();
-            if matches!(name.as_str(), "demo" | "help") {
+            if matches!(name.as_str(), "demo" | "help" | "no-graph") {
                 flags.insert(name);
                 index += 1;
                 continue;
@@ -173,6 +174,7 @@ fn run() -> Result<(), String> {
         id_alg,
         sig_alg,
         secret,
+        graph: !options.has("no-graph"),
     };
 
     server.open_own_chain()?;

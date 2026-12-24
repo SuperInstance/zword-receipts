@@ -128,6 +128,22 @@ fn a_second_process_verifies_a_published_subject_and_leaves_it_untouched() {
     assert_eq!(last["body"]["verdicts"]["chain_ok"], json!(true));
     assert_eq!(last["body"]["signer_role"], json!("verifier"));
 
+    // And the graph over the same subject: the same code, the other
+    // dialect. 45 nodes and 49 edges, and one receipt that names nothing -
+    // the seal row, which is an annotation and not a claim.
+    let (is_error, graph) = client.call(
+        "read_graph",
+        json!({"chain": subject_path.display().to_string()}),
+    );
+    assert!(!is_error, "the graph is served: {graph}");
+    assert_eq!(graph["graph"]["nodes"], json!(45));
+    assert_eq!(graph["graph"]["edges"], json!(49));
+    assert_eq!(graph["unaddressed"]["count"], json!(1));
+    assert_eq!(
+        graph["unaddressed"]["receipts"],
+        json!([rows[14]["row_hash"].as_str().expect("the seal row")])
+    );
+
     // 4. The subject did not move.
     println!("the subject digest, before and after: {before_digest}");
     println!("the verdict: {verdict}");

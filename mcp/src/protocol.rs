@@ -77,7 +77,7 @@ fn handle(server: &Server, line: &str) -> Option<String> {
         "ping" => result_reply(id, json!({})),
         "tools/list" => result_reply(
             id,
-            json!({"tools": tools::definitions(), "receipts": tools::registry()}),
+            json!({"tools": tools::definitions(server), "receipts": tools::registry()}),
         ),
         "tools/call" => call_tool(server, id, &params),
         other => error_reply(
@@ -116,7 +116,7 @@ fn call_tool(server: &Server, id: Value, params: &Value) -> String {
     let Some(name) = params.get("name").and_then(|v| v.as_str()) else {
         return error_reply(id, ERR_INVALID_PARAMS, "params.name must be a string");
     };
-    if !tools::is_known(name) {
+    if !tools::is_known(name, server) {
         return error_reply(id, ERR_INVALID_PARAMS, &format!("unknown tool: {name}"));
     }
     let arguments = params.get("arguments").cloned().unwrap_or(json!({}));

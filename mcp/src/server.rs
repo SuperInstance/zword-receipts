@@ -55,6 +55,10 @@ pub struct Server {
     pub sig_alg: SigAlg,
     /// The shared secret, when the chain is sealed with hmac-sha256.
     pub secret: Option<Vec<u8>>,
+    /// Whether the graph tool is offered. Off means the upstream's exact
+    /// three-tool surface, which is what the interoperability check runs
+    /// against.
+    pub graph: bool,
 }
 
 impl Server {
