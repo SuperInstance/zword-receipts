@@ -39,5 +39,5 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - run: cargo publish --dry-run
       # The server depends on the layer by version, so its own dry run needs
-      # zword-receipts 0.2.0 to be on crates.io. That step joins this file
-      # in the same commit that publishes the layer.
+      # zword-receipts 0.2.0 to be on crates.io. It is live, so this runs.
+      - run: cargo publish --dry-run -p zword-receipts-mcp
