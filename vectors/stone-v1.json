@@ -1,0 +1,430 @@
+{
+  "config": {
+    "dialect": "stone-v1",
+    "options": {
+      "producer": "zword-receipts"
+    }
+  },
+  "dialect": "stone-v1",
+  "key": "ed25519, seed = sha256(\"zword-receipts:conformance:ed25519\")",
+  "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAgQbt1Gpi+pAhsDkdd83Dizrz+sviMjt8ME4tKukJuLI=\n-----END PUBLIC KEY-----\n",
+  "row_count": 15,
+  "rows": [
+    {
+      "alg": "stone-v1",
+      "format": "stone-v1",
+      "genesis": "STONE-GENESIS-1",
+      "kind": "stone.header",
+      "producer": "zword-receipts",
+      "row_hash": "091e3e7f6a61523bf2a19a2ea473ba5069eb3effac75fa053f03d3f2ee432dad",
+      "seq": 0,
+      "subject": {
+        "analyzer_version": "0.2.3+reachable-disassembly-arm32-elf-core-v1",
+        "binary_id": "2001b37adf87911fcd82a915bea68f02640dcd01c3b3635a3e0c89c8427e0ec3",
+        "loader_profile": "default-loader-v1",
+        "sweep_id": "f7ebcf5a9cffa878a293dd6777f437e2f32dafe8d6448165515adab6f0f89219",
+        "tool": "zword",
+        "tool_version": "0.2.3"
+      },
+      "tier": "open"
+    },
+    {
+      "address": "0x1bc",
+      "binary_id": "2001b37adf87911fcd82a915bea68f02640dcd01c3b3635a3e0c89c8427e0ec3",
+      "blocker": {
+        "at": "0x22c",
+        "reason": "unresolved indirect branch at 0x22c"
+      },
+      "call_targets": [
+        "0x270"
+      ],
+      "claim": {
+        "assumptions": 1,
+        "decompilation_status": "partial",
+        "graph_status": "partial",
+        "status": "partial"
+      },
+      "claim_digest": "44b067ebdaeb8990eb6eb675b9f3b9b74b25a62bc9911750076951500571ccd6",
+      "claim_digest_alg": "sha256",
+      "claim_digest_form": "sha256(canonicalJSON(claim))",
+      "decompilation_artifact_id": "1ff4d9334931a49c0339a37ca53e27d628542e1cdf5ab607e1def8bd6b99adbd",
+      "evidence": [
+        "image_entry"
+      ],
+      "extent": {
+        "confidence": "inferred",
+        "end": "0x1c0",
+        "source": "next_function_start"
+      },
+      "graph_artifact_id": "44e9eeeddede20d3184ba6c1728789c2bc5b11156d24bfa6f74162cf2f302d04",
+      "kind": "result.function",
+      "producer": "zword-receipts",
+      "row_hash": "bbcd4b50e173dcdbc988899897fd4fc36fee27121a269151d261bd3206bdbee3",
+      "seq": 1
+    },
+    {
+      "address": "0x1f4",
+      "binary_id": "2001b37adf87911fcd82a915bea68f02640dcd01c3b3635a3e0c89c8427e0ec3",
+      "call_targets": [
+        "0x23c"
+      ],
+      "claim": {
+        "assumptions": 1,
+        "decompilation_status": "partial",
+        "graph_status": "complete",
+        "status": "partial"
+      },
+      "claim_digest": "5a5b7566bb7711a6f59a3294b8063b41412934bd7cc4eb18bf3902817e61d15e",
+      "claim_digest_alg": "sha256",
+      "claim_digest_form": "sha256(canonicalJSON(claim))",
+      "decompilation_artifact_id": "532d78fa3dd9664880357730a3ce12f823f850a2e03e501cd2ed6ead4cf92fae",
+      "evidence": [
+        "literal_branch"
+      ],
+      "extent": {
+        "confidence": "inferred",
+        "end": "0x204",
+        "source": "next_function_start"
+      },
+      "graph_artifact_id": "2991ed4b71c322c9e31a87652d2d719d3d2351eaa7ef33e8dd460ed054cfbb0a",
+      "kind": "result.function",
+      "producer": "zword-receipts",
+      "row_hash": "1890ec1382bd247d52908fa461a918724594a4ad32c98a6438c546b55654fbf6",
+      "seq": 2
+    },
+    {
+      "address": "0x204",
+      "binary_id": "2001b37adf87911fcd82a915bea68f02640dcd01c3b3635a3e0c89c8427e0ec3",
+      "call_targets": [],
+      "claim": {
+        "assumptions": 0,
+        "decompilation_status": "complete",
+        "graph_status": "complete",
+        "status": "complete"
+      },
+      "claim_digest": "4ca5dd2dc678f339eb53bef87330cca45d31b40fd6218f931e696925372b8f4f",
+      "claim_digest_alg": "sha256",
+      "claim_digest_form": "sha256(canonicalJSON(claim))",
+      "decompilation_artifact_id": "c17fdab651af5911a7e0d56a3d83c04e72d43468f625038349e34691913675eb",
+      "evidence": [
+        "literal_branch"
+      ],
+      "extent": {
+        "confidence": "inferred",
+        "end": "0x208",
+        "source": "next_function_start"
+      },
+      "graph_artifact_id": "08041cb6fa3525e67a0e7661128be962d0b51c68cca7c889d05826d3b8e84cc7",
+      "kind": "result.function",
+      "producer": "zword-receipts",
+      "row_hash": "30c63fe7cfe8b1db4ca44148d566e2af3827279dd9cb33c5d870c84136c83b9b",
+      "seq": 3
+    },
+    {
+      "address": "0x208",
+      "binary_id": "2001b37adf87911fcd82a915bea68f02640dcd01c3b3635a3e0c89c8427e0ec3",
+      "blocker": {
+        "at": "0x22c",
+        "reason": "unresolved indirect branch at 0x22c"
+      },
+      "call_targets": [
+        "0x270"
+      ],
+      "claim": {
+        "assumptions": 1,
+        "decompilation_status": "partial",
+        "graph_status": "partial",
+        "status": "partial"
+      },
+      "claim_digest": "44b067ebdaeb8990eb6eb675b9f3b9b74b25a62bc9911750076951500571ccd6",
+      "claim_digest_alg": "sha256",
+      "claim_digest_form": "sha256(canonicalJSON(claim))",
+      "decompilation_artifact_id": "30f283628fc4d8882e60b2491d6b9cb407d1a0b6068c9f20ebe284385dd25b90",
+      "evidence": [
+        "tail_jump"
+      ],
+      "extent": {
+        "confidence": "inferred",
+        "end": "0x230",
+        "source": "next_function_start"
+      },
+      "graph_artifact_id": "65426bfaada6c1f54cdc847565695ec09216579beaf85c58e176bc42fa5c76a5",
+      "kind": "result.function",
+      "producer": "zword-receipts",
+      "row_hash": "679e3edbce54eab212f99afb5d938c1ad6936889af50d5c54d9dc5ecb369d4cf",
+      "seq": 4
+    },
+    {
+      "address": "0x234",
+      "binary_id": "2001b37adf87911fcd82a915bea68f02640dcd01c3b3635a3e0c89c8427e0ec3",
+      "call_targets": [],
+      "claim": {
+        "assumptions": 0,
+        "decompilation_status": "complete",
+        "graph_status": "complete",
+        "status": "complete"
+      },
+      "claim_digest": "4ca5dd2dc678f339eb53bef87330cca45d31b40fd6218f931e696925372b8f4f",
+      "claim_digest_alg": "sha256",
+      "claim_digest_form": "sha256(canonicalJSON(claim))",
+      "decompilation_artifact_id": "c3fc576dea048653e781dfb7eba43222556d26e991b84d2cdaf6815a5bf8f007",
+      "evidence": [
+        "data_pointer"
+      ],
+      "extent": {
+        "confidence": "inferred",
+        "end": "0x23c",
+        "source": "next_function_start"
+      },
+      "graph_artifact_id": "0993e6b27eecf7c818ecd084f725dd476bd2b33f7c8ce4539b9416ccb7eab05c",
+      "kind": "result.function",
+      "producer": "zword-receipts",
+      "row_hash": "3f225fff809087aac36a04f445e01b3eb597c78e8ff773b64dd9e5b0aca6da45",
+      "seq": 5
+    },
+    {
+      "address": "0x23c",
+      "binary_id": "2001b37adf87911fcd82a915bea68f02640dcd01c3b3635a3e0c89c8427e0ec3",
+      "call_targets": [],
+      "claim": {
+        "assumptions": 0,
+        "decompilation_status": "complete",
+        "graph_status": "complete",
+        "status": "complete"
+      },
+      "claim_digest": "4ca5dd2dc678f339eb53bef87330cca45d31b40fd6218f931e696925372b8f4f",
+      "claim_digest_alg": "sha256",
+      "claim_digest_form": "sha256(canonicalJSON(claim))",
+      "decompilation_artifact_id": "abe2c195777f5ba60358b3d0dc331e915f1ecf2d897116ddee6454646c2c6a12",
+      "evidence": [
+        "direct_call"
+      ],
+      "extent": {
+        "confidence": "inferred",
+        "end": "0x250",
+        "source": "next_function_start"
+      },
+      "graph_artifact_id": "19b509f68e09637212f1e2706f78aa5aaf7f93c2fed2a53fb966c260500cb716",
+      "kind": "result.function",
+      "producer": "zword-receipts",
+      "row_hash": "d711161ae66880de9c58f92f7d03e151a92a5c77fcfbc1055222f6c3f1f22e81",
+      "seq": 6
+    },
+    {
+      "address": "0x254",
+      "binary_id": "2001b37adf87911fcd82a915bea68f02640dcd01c3b3635a3e0c89c8427e0ec3",
+      "call_targets": [],
+      "claim": {
+        "assumptions": 0,
+        "decompilation_status": "complete",
+        "graph_status": "complete",
+        "status": "complete"
+      },
+      "claim_digest": "4ca5dd2dc678f339eb53bef87330cca45d31b40fd6218f931e696925372b8f4f",
+      "claim_digest_alg": "sha256",
+      "claim_digest_form": "sha256(canonicalJSON(claim))",
+      "decompilation_artifact_id": "42defc7385cd414d1c18c22890856084160bff9d921de5239003b16da8614998",
+      "evidence": [
+        "direct_call"
+      ],
+      "extent": {
+        "confidence": "inferred",
+        "end": "0x260",
+        "source": "next_function_start"
+      },
+      "graph_artifact_id": "de397484dedaff88fc5021ac9879652642ead136961f715f68643eceb630ec97",
+      "kind": "result.function",
+      "producer": "zword-receipts",
+      "row_hash": "68a430afb596e0157df5c966954a9e6ac0ca09b34c330f09005977df3bc55056",
+      "seq": 7
+    },
+    {
+      "address": "0x260",
+      "binary_id": "2001b37adf87911fcd82a915bea68f02640dcd01c3b3635a3e0c89c8427e0ec3",
+      "call_targets": [],
+      "claim": {
+        "assumptions": 0,
+        "decompilation_status": "complete",
+        "graph_status": "complete",
+        "status": "complete"
+      },
+      "claim_digest": "4ca5dd2dc678f339eb53bef87330cca45d31b40fd6218f931e696925372b8f4f",
+      "claim_digest_alg": "sha256",
+      "claim_digest_form": "sha256(canonicalJSON(claim))",
+      "decompilation_artifact_id": "cc1f50ce6660d09290edf9ba6eaa10769821d7998217799975be5c2188f558d6",
+      "evidence": [
+        "direct_call"
+      ],
+      "extent": {
+        "confidence": "inferred",
+        "end": "0x268",
+        "source": "next_function_start"
+      },
+      "graph_artifact_id": "a2ef775da134f232ec5c5a1d6b38b557c109470eb280b3bedd360082849a2e38",
+      "kind": "result.function",
+      "producer": "zword-receipts",
+      "row_hash": "35674bcc9956bbfc32b098c7f199501a28e6624fe4732743c745af4365385f0a",
+      "seq": 8
+    },
+    {
+      "address": "0x268",
+      "binary_id": "2001b37adf87911fcd82a915bea68f02640dcd01c3b3635a3e0c89c8427e0ec3",
+      "call_targets": [],
+      "claim": {
+        "assumptions": 0,
+        "decompilation_status": "complete",
+        "graph_status": "complete",
+        "status": "complete"
+      },
+      "claim_digest": "4ca5dd2dc678f339eb53bef87330cca45d31b40fd6218f931e696925372b8f4f",
+      "claim_digest_alg": "sha256",
+      "claim_digest_form": "sha256(canonicalJSON(claim))",
+      "decompilation_artifact_id": "994b9c6e336f7c7c5fbcaa929555fcfd0a6c533b9b33801803a1bf61c414bf89",
+      "evidence": [
+        "tail_jump"
+      ],
+      "extent": {
+        "confidence": "inferred",
+        "end": "0x270",
+        "source": "next_function_start"
+      },
+      "graph_artifact_id": "c9c9b85945bfc57d9fcad8d90e1ce2537db0bc93f78c9509af5c99bf35c5cb1e",
+      "kind": "result.function",
+      "producer": "zword-receipts",
+      "row_hash": "4646c38db0b9108cdff7027b65ef960a6a4f2a46c85e747312d6ff2c25058275",
+      "seq": 9
+    },
+    {
+      "address": "0x270",
+      "binary_id": "2001b37adf87911fcd82a915bea68f02640dcd01c3b3635a3e0c89c8427e0ec3",
+      "blocker": {
+        "at": "0x290",
+        "reason": "unresolved indirect call at 0x290"
+      },
+      "call_targets": [
+        "0x254",
+        "0x260"
+      ],
+      "claim": {
+        "assumptions": 8,
+        "decompilation_status": "partial",
+        "graph_status": "partial",
+        "status": "partial"
+      },
+      "claim_digest": "95c3387b43cba90ea14fa55ee41d8e28faee76b059a3bb9ca6b2dae6e7943b35",
+      "claim_digest_alg": "sha256",
+      "claim_digest_form": "sha256(canonicalJSON(claim))",
+      "decompilation_artifact_id": "07f6e3956034d0bc5381444b140cea69bbac6eb9caa24bd4d4a6d365009ac441",
+      "evidence": [
+        "direct_call"
+      ],
+      "extent": {
+        "confidence": "inferred",
+        "end": "0x2b8",
+        "source": "next_function_start"
+      },
+      "graph_artifact_id": "d878c80d2904e659fab004b52495aecfbb9947cc5883b03951bb4fdae4b86ee1",
+      "kind": "result.function",
+      "producer": "zword-receipts",
+      "row_hash": "8d0aa16e0f636898bdfa3ad20d64ba92ed619b49b5fae1f810f7d9745136b65a",
+      "seq": 10
+    },
+    {
+      "address": "0x2c0",
+      "binary_id": "2001b37adf87911fcd82a915bea68f02640dcd01c3b3635a3e0c89c8427e0ec3",
+      "call_targets": [],
+      "claim": {
+        "assumptions": 0,
+        "decompilation_status": "complete",
+        "graph_status": "complete",
+        "status": "complete"
+      },
+      "claim_digest": "4ca5dd2dc678f339eb53bef87330cca45d31b40fd6218f931e696925372b8f4f",
+      "claim_digest_alg": "sha256",
+      "claim_digest_form": "sha256(canonicalJSON(claim))",
+      "decompilation_artifact_id": "5c4fadd24b4d235abdca21c88f4f518661503678cacf6ac375676daa757b0163",
+      "evidence": [
+        "literal_branch"
+      ],
+      "extent": {
+        "confidence": "unknown",
+        "end": "0x2d4",
+        "source": "decoded_run"
+      },
+      "graph_artifact_id": "76aca1e2bddf02a5b37c7be850931063209b5cc60b4b965f9e56fbe24786ff6a",
+      "kind": "result.function",
+      "producer": "zword-receipts",
+      "row_hash": "9206374eb9b9bc7f87a1bf8283d6df45673c17fef59d2f070d3056acb9ef549f",
+      "seq": 11
+    },
+    {
+      "binary_id": "2001b37adf87911fcd82a915bea68f02640dcd01c3b3635a3e0c89c8427e0ec3",
+      "bytes": 516,
+      "gap": "unexplored_ranges",
+      "kind": "result.blindspot",
+      "producer": "zword-receipts",
+      "range_count": 6,
+      "ranges": [
+        {
+          "bytes": 444,
+          "end": "0x1bc",
+          "start": "0x0"
+        },
+        {
+          "bytes": 52,
+          "end": "0x1f4",
+          "start": "0x1c0"
+        },
+        {
+          "bytes": 4,
+          "end": "0x234",
+          "start": "0x230"
+        },
+        {
+          "bytes": 4,
+          "end": "0x254",
+          "start": "0x250"
+        },
+        {
+          "bytes": 8,
+          "end": "0x2c0",
+          "start": "0x2b8"
+        },
+        {
+          "bytes": 4,
+          "end": "0x2d8",
+          "start": "0x2d4"
+        }
+      ],
+      "row_hash": "5f3e3c1a906c772ed02d5066d9083d9fb5aa5b3f9a4c4f32733508a81722d185",
+      "seq": 12,
+      "sweep_id": "f7ebcf5a9cffa878a293dd6777f437e2f32dafe8d6448165515adab6f0f89219"
+    },
+    {
+      "attributed_bytes": 284,
+      "attributed_percent": "39.010989010989015",
+      "binary_id": "2001b37adf87911fcd82a915bea68f02640dcd01c3b3635a3e0c89c8427e0ec3",
+      "file_backed_executable_bytes": 728,
+      "gap": "coverage_attribution",
+      "kind": "result.blindspot",
+      "producer": "zword-receipts",
+      "row_hash": "e6877855c5617c62d426875160bcde9394a0ae1389a30980273a3068a397e85e",
+      "scope": "file_backed_executable_mappings",
+      "seq": 13,
+      "status": "partial",
+      "sweep_id": "f7ebcf5a9cffa878a293dd6777f437e2f32dafe8d6448165515adab6f0f89219",
+      "unattributed_bytes": 444
+    },
+    {
+      "alg": "ed25519",
+      "key_id": "3f749506a62c4cf501673bab33dcf4e608d228efcf6a7591e3804cc18f4e2400",
+      "kind": "stone.sign",
+      "row_hash": "508ee0781dfaa9226ffd9711c2aa4f90948ef9315ca8e667b6a2236b9540093f",
+      "sig": "4c12454d500e0348cbeda26ab31c616f82221b863955661336ff2517824b8f0612791424311533dd4813fd6ada8d3cb50fbc55c8807d02c759262b15f3ef6701",
+      "signer_role": "producer",
+      "tip": "e6877855c5617c62d426875160bcde9394a0ae1389a30980273a3068a397e85e"
+    }
+  ],
+  "tier": "open",
+  "tip": "e6877855c5617c62d426875160bcde9394a0ae1389a30980273a3068a397e85e"
+}

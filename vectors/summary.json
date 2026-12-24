@@ -1,0 +1,34 @@
+{
+  "dialects": {
+    "cleanroom-v1": {
+      "canonical_digest": "646dd4e19969c55cf467a5e2f19969b91506287a43fca32ff9bb10dc9c24cfde",
+      "rows": 14,
+      "tier": "sealed",
+      "tip": "7817b2fd0ae219272f13f2a914b632e5877258bf1075d8ea09a1fa1b9f79864f"
+    },
+    "qmr1": {
+      "canonical_digest": "89537d68f480eeff387b395d02de4bdddf29bea06bd17a3027f842e0682b4026",
+      "rows": 14,
+      "tier": "open",
+      "tip": "ffbe4cd1dfe8f3e08809c7f9a085b0a4f4be8505c9c386a7332145501c0b2777"
+    },
+    "qmr1-hmac": {
+      "canonical_digest": "aac90d71dfe4779556f7a5114d7a51ad233ecb9d9fe90b823df5aea10ccaae9f",
+      "rows": 14,
+      "tier": "sealed",
+      "tip": "b15bce0cd22079fb7444043b98ca41da0dc9e319ad34d58fd0fadaa0d871c038"
+    },
+    "stone-v1": {
+      "canonical_digest": "305924794c4a8fa6842ba34f5122b6ea1e4f0c0a7e40ac34ebc7497ec36c7ce2",
+      "rows": 15,
+      "tier": "open",
+      "tip": "e6877855c5617c62d426875160bcde9394a0ae1389a30980273a3068a397e85e"
+    }
+  },
+  "input": {
+    "binary_id": "2001b37adf87911fcd82a915bea68f02640dcd01c3b3635a3e0c89c8427e0ec3",
+    "blind_spots": 2,
+    "functions": 11,
+    "sweep_id": "f7ebcf5a9cffa878a293dd6777f437e2f32dafe8d6448165515adab6f0f89219"
+  }
+}

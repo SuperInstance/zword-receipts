@@ -1,0 +1,10 @@
+# Build output.
+target/
+
+# Emitted chains and producer keys. The producer's private key is never
+# published; the public key ships in each keyring.
+out/
+*.key.pem
+
+# Sandbox scratch of the verification runs.
+sandbox/

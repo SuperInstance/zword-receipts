@@ -1,0 +1,114 @@
+{
+  "config": {
+    "dialect": "cleanroom-v1",
+    "options": {
+      "producer": "zword-receipts"
+    }
+  },
+  "dialect": "cleanroom-v1",
+  "key": "hmac-sha256 over the fixed secret \"zword-receipts-conformance-secret\"",
+  "public_key_pem": null,
+  "row_count": 14,
+  "rows": [
+    {
+      "body": "{\"alg\":\"cleanroom-v1\",\"kind\":\"cleanroom.header\",\"subject\":{\"binary_id\":\"2001b37adf87911fcd82a915bea68f02640dcd01c3b3635a3e0c89c8427e0ec3\",\"sweep_id\":\"f7ebcf5a9cffa878a293dd6777f437e2f32dafe8d6448165515adab6f0f89219\",\"tool\":\"zword\",\"tool_version\":\"0.2.3\"},\"tier\":\"sealed\"}",
+      "id": "24dee86055553ae15ec5af818a79f066ea6870d265211af85332f30d02ef5165",
+      "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+      "seq": 1,
+      "sig": "905e9e0a01f9de5412f54c2f148baf441020a17586a59d3187e85a4687bf11bc"
+    },
+    {
+      "body": "{\"address\":\"0x1bc\",\"binary_id\":\"2001b37adf87911fcd82a915bea68f02640dcd01c3b3635a3e0c89c8427e0ec3\",\"blocker\":{\"at\":\"0x22c\",\"reason\":\"unresolved indirect branch at 0x22c\"},\"call_targets\":[\"0x270\"],\"claim\":{\"assumptions\":1,\"decompilation_status\":\"partial\",\"graph_status\":\"partial\",\"status\":\"partial\"},\"claim_digest\":\"44b067ebdaeb8990eb6eb675b9f3b9b74b25a62bc9911750076951500571ccd6\",\"claim_digest_alg\":\"sha256\",\"claim_digest_form\":\"sha256(canonicalJSON(claim))\",\"decompilation_artifact_id\":\"1ff4d9334931a49c0339a37ca53e27d628542e1cdf5ab607e1def8bd6b99adbd\",\"evidence\":[\"image_entry\"],\"extent\":{\"confidence\":\"inferred\",\"end\":\"0x1c0\",\"source\":\"next_function_start\"},\"graph_artifact_id\":\"44e9eeeddede20d3184ba6c1728789c2bc5b11156d24bfa6f74162cf2f302d04\",\"kind\":\"result.function\"}",
+      "id": "1ef08e3160f108e980f3045b17e5d96355f9785a06f8b4986e4abdd5dd6c1a63",
+      "prev": "24dee86055553ae15ec5af818a79f066ea6870d265211af85332f30d02ef5165",
+      "seq": 2,
+      "sig": "d5a8c330540135468dadcf7c55825c8afce98a42c4cacf26add26b0e6c9ba361"
+    },
+    {
+      "body": "{\"address\":\"0x1f4\",\"binary_id\":\"2001b37adf87911fcd82a915bea68f02640dcd01c3b3635a3e0c89c8427e0ec3\",\"call_targets\":[\"0x23c\"],\"claim\":{\"assumptions\":1,\"decompilation_status\":\"partial\",\"graph_status\":\"complete\",\"status\":\"partial\"},\"claim_digest\":\"5a5b7566bb7711a6f59a3294b8063b41412934bd7cc4eb18bf3902817e61d15e\",\"claim_digest_alg\":\"sha256\",\"claim_digest_form\":\"sha256(canonicalJSON(claim))\",\"decompilation_artifact_id\":\"532d78fa3dd9664880357730a3ce12f823f850a2e03e501cd2ed6ead4cf92fae\",\"evidence\":[\"literal_branch\"],\"extent\":{\"confidence\":\"inferred\",\"end\":\"0x204\",\"source\":\"next_function_start\"},\"graph_artifact_id\":\"2991ed4b71c322c9e31a87652d2d719d3d2351eaa7ef33e8dd460ed054cfbb0a\",\"kind\":\"result.function\"}",
+      "id": "de819a8eac4e25ef3eb5983f83b366c667dc27e2e9cfa5afe89d1f849b8eda0b",
+      "prev": "1ef08e3160f108e980f3045b17e5d96355f9785a06f8b4986e4abdd5dd6c1a63",
+      "seq": 3,
+      "sig": "cba2a71579007bb7811416d7637d983b3447b6320793cca88bca09a380a90079"
+    },
+    {
+      "body": "{\"address\":\"0x204\",\"binary_id\":\"2001b37adf87911fcd82a915bea68f02640dcd01c3b3635a3e0c89c8427e0ec3\",\"call_targets\":[],\"claim\":{\"assumptions\":0,\"decompilation_status\":\"complete\",\"graph_status\":\"complete\",\"status\":\"complete\"},\"claim_digest\":\"4ca5dd2dc678f339eb53bef87330cca45d31b40fd6218f931e696925372b8f4f\",\"claim_digest_alg\":\"sha256\",\"claim_digest_form\":\"sha256(canonicalJSON(claim))\",\"decompilation_artifact_id\":\"c17fdab651af5911a7e0d56a3d83c04e72d43468f625038349e34691913675eb\",\"evidence\":[\"literal_branch\"],\"extent\":{\"confidence\":\"inferred\",\"end\":\"0x208\",\"source\":\"next_function_start\"},\"graph_artifact_id\":\"08041cb6fa3525e67a0e7661128be962d0b51c68cca7c889d05826d3b8e84cc7\",\"kind\":\"result.function\"}",
+      "id": "e16374737fdca613f0b6de47a2b826d5ecbf9dbf0038f563f342e3dea2485f51",
+      "prev": "de819a8eac4e25ef3eb5983f83b366c667dc27e2e9cfa5afe89d1f849b8eda0b",
+      "seq": 4,
+      "sig": "24adc54b7df3ab887321492299f875794b8e9c7728f67773ba0e331d2962872f"
+    },
+    {
+      "body": "{\"address\":\"0x208\",\"binary_id\":\"2001b37adf87911fcd82a915bea68f02640dcd01c3b3635a3e0c89c8427e0ec3\",\"blocker\":{\"at\":\"0x22c\",\"reason\":\"unresolved indirect branch at 0x22c\"},\"call_targets\":[\"0x270\"],\"claim\":{\"assumptions\":1,\"decompilation_status\":\"partial\",\"graph_status\":\"partial\",\"status\":\"partial\"},\"claim_digest\":\"44b067ebdaeb8990eb6eb675b9f3b9b74b25a62bc9911750076951500571ccd6\",\"claim_digest_alg\":\"sha256\",\"claim_digest_form\":\"sha256(canonicalJSON(claim))\",\"decompilation_artifact_id\":\"30f283628fc4d8882e60b2491d6b9cb407d1a0b6068c9f20ebe284385dd25b90\",\"evidence\":[\"tail_jump\"],\"extent\":{\"confidence\":\"inferred\",\"end\":\"0x230\",\"source\":\"next_function_start\"},\"graph_artifact_id\":\"65426bfaada6c1f54cdc847565695ec09216579beaf85c58e176bc42fa5c76a5\",\"kind\":\"result.function\"}",
+      "id": "c74ecfec1af827f8adc0c9fb8af1c88b7d98749aed13ca3e8afbcb74d44d4eef",
+      "prev": "e16374737fdca613f0b6de47a2b826d5ecbf9dbf0038f563f342e3dea2485f51",
+      "seq": 5,
+      "sig": "14e7c81f5f8f9356c43cbe637ff88fc07ca5565cfd6004e47712a0f640fd302a"
+    },
+    {
+      "body": "{\"address\":\"0x234\",\"binary_id\":\"2001b37adf87911fcd82a915bea68f02640dcd01c3b3635a3e0c89c8427e0ec3\",\"call_targets\":[],\"claim\":{\"assumptions\":0,\"decompilation_status\":\"complete\",\"graph_status\":\"complete\",\"status\":\"complete\"},\"claim_digest\":\"4ca5dd2dc678f339eb53bef87330cca45d31b40fd6218f931e696925372b8f4f\",\"claim_digest_alg\":\"sha256\",\"claim_digest_form\":\"sha256(canonicalJSON(claim))\",\"decompilation_artifact_id\":\"c3fc576dea048653e781dfb7eba43222556d26e991b84d2cdaf6815a5bf8f007\",\"evidence\":[\"data_pointer\"],\"extent\":{\"confidence\":\"inferred\",\"end\":\"0x23c\",\"source\":\"next_function_start\"},\"graph_artifact_id\":\"0993e6b27eecf7c818ecd084f725dd476bd2b33f7c8ce4539b9416ccb7eab05c\",\"kind\":\"result.function\"}",
+      "id": "d06eb1fd8585452d8fe3cb6b81812c59b7b9d8538a5068c2c01c93b52e3f8b11",
+      "prev": "c74ecfec1af827f8adc0c9fb8af1c88b7d98749aed13ca3e8afbcb74d44d4eef",
+      "seq": 6,
+      "sig": "bad9c95068fa6af24fdf27bc70d2923b9b5882f3c0758b7f38f01ab4c4b1cf86"
+    },
+    {
+      "body": "{\"address\":\"0x23c\",\"binary_id\":\"2001b37adf87911fcd82a915bea68f02640dcd01c3b3635a3e0c89c8427e0ec3\",\"call_targets\":[],\"claim\":{\"assumptions\":0,\"decompilation_status\":\"complete\",\"graph_status\":\"complete\",\"status\":\"complete\"},\"claim_digest\":\"4ca5dd2dc678f339eb53bef87330cca45d31b40fd6218f931e696925372b8f4f\",\"claim_digest_alg\":\"sha256\",\"claim_digest_form\":\"sha256(canonicalJSON(claim))\",\"decompilation_artifact_id\":\"abe2c195777f5ba60358b3d0dc331e915f1ecf2d897116ddee6454646c2c6a12\",\"evidence\":[\"direct_call\"],\"extent\":{\"confidence\":\"inferred\",\"end\":\"0x250\",\"source\":\"next_function_start\"},\"graph_artifact_id\":\"19b509f68e09637212f1e2706f78aa5aaf7f93c2fed2a53fb966c260500cb716\",\"kind\":\"result.function\"}",
+      "id": "57f79f600592a43aa49551629ebe838d789eae88a7882610258fb3679dfff40c",
+      "prev": "d06eb1fd8585452d8fe3cb6b81812c59b7b9d8538a5068c2c01c93b52e3f8b11",
+      "seq": 7,
+      "sig": "b9d7b6bda51fdb5fa8b139ac40226386ac0a331a13e4380c0c205ed16cd07b56"
+    },
+    {
+      "body": "{\"address\":\"0x254\",\"binary_id\":\"2001b37adf87911fcd82a915bea68f02640dcd01c3b3635a3e0c89c8427e0ec3\",\"call_targets\":[],\"claim\":{\"assumptions\":0,\"decompilation_status\":\"complete\",\"graph_status\":\"complete\",\"status\":\"complete\"},\"claim_digest\":\"4ca5dd2dc678f339eb53bef87330cca45d31b40fd6218f931e696925372b8f4f\",\"claim_digest_alg\":\"sha256\",\"claim_digest_form\":\"sha256(canonicalJSON(claim))\",\"decompilation_artifact_id\":\"42defc7385cd414d1c18c22890856084160bff9d921de5239003b16da8614998\",\"evidence\":[\"direct_call\"],\"extent\":{\"confidence\":\"inferred\",\"end\":\"0x260\",\"source\":\"next_function_start\"},\"graph_artifact_id\":\"de397484dedaff88fc5021ac9879652642ead136961f715f68643eceb630ec97\",\"kind\":\"result.function\"}",
+      "id": "ea252473facc6e2844b00b11ca0e98c5ffcd4ecb42780bceaa148a635fec3809",
+      "prev": "57f79f600592a43aa49551629ebe838d789eae88a7882610258fb3679dfff40c",
+      "seq": 8,
+      "sig": "686f69c0e6caa2b080eef1de0a943b6e4fb79644260ac5d2c55f574bead5214a"
+    },
+    {
+      "body": "{\"address\":\"0x260\",\"binary_id\":\"2001b37adf87911fcd82a915bea68f02640dcd01c3b3635a3e0c89c8427e0ec3\",\"call_targets\":[],\"claim\":{\"assumptions\":0,\"decompilation_status\":\"complete\",\"graph_status\":\"complete\",\"status\":\"complete\"},\"claim_digest\":\"4ca5dd2dc678f339eb53bef87330cca45d31b40fd6218f931e696925372b8f4f\",\"claim_digest_alg\":\"sha256\",\"claim_digest_form\":\"sha256(canonicalJSON(claim))\",\"decompilation_artifact_id\":\"cc1f50ce6660d09290edf9ba6eaa10769821d7998217799975be5c2188f558d6\",\"evidence\":[\"direct_call\"],\"extent\":{\"confidence\":\"inferred\",\"end\":\"0x268\",\"source\":\"next_function_start\"},\"graph_artifact_id\":\"a2ef775da134f232ec5c5a1d6b38b557c109470eb280b3bedd360082849a2e38\",\"kind\":\"result.function\"}",
+      "id": "689b6dbe7f667af382bf705cb63a187e379c5d825e6b9de16c01146e01d5581f",
+      "prev": "ea252473facc6e2844b00b11ca0e98c5ffcd4ecb42780bceaa148a635fec3809",
+      "seq": 9,
+      "sig": "affba36421ba74bf2601012dbd1958220d14810c84c37f34b4a82dfe4cb55fce"
+    },
+    {
+      "body": "{\"address\":\"0x268\",\"binary_id\":\"2001b37adf87911fcd82a915bea68f02640dcd01c3b3635a3e0c89c8427e0ec3\",\"call_targets\":[],\"claim\":{\"assumptions\":0,\"decompilation_status\":\"complete\",\"graph_status\":\"complete\",\"status\":\"complete\"},\"claim_digest\":\"4ca5dd2dc678f339eb53bef87330cca45d31b40fd6218f931e696925372b8f4f\",\"claim_digest_alg\":\"sha256\",\"claim_digest_form\":\"sha256(canonicalJSON(claim))\",\"decompilation_artifact_id\":\"994b9c6e336f7c7c5fbcaa929555fcfd0a6c533b9b33801803a1bf61c414bf89\",\"evidence\":[\"tail_jump\"],\"extent\":{\"confidence\":\"inferred\",\"end\":\"0x270\",\"source\":\"next_function_start\"},\"graph_artifact_id\":\"c9c9b85945bfc57d9fcad8d90e1ce2537db0bc93f78c9509af5c99bf35c5cb1e\",\"kind\":\"result.function\"}",
+      "id": "2950cf11baa186d44e70a2f581dc2d6ad7cfde02462912e86d7dbbc29c960829",
+      "prev": "689b6dbe7f667af382bf705cb63a187e379c5d825e6b9de16c01146e01d5581f",
+      "seq": 10,
+      "sig": "d5a1944944c17518f81198b444a4f2a5cebb2b4a41438828643a860feaf68e76"
+    },
+    {
+      "body": "{\"address\":\"0x270\",\"binary_id\":\"2001b37adf87911fcd82a915bea68f02640dcd01c3b3635a3e0c89c8427e0ec3\",\"blocker\":{\"at\":\"0x290\",\"reason\":\"unresolved indirect call at 0x290\"},\"call_targets\":[\"0x254\",\"0x260\"],\"claim\":{\"assumptions\":8,\"decompilation_status\":\"partial\",\"graph_status\":\"partial\",\"status\":\"partial\"},\"claim_digest\":\"95c3387b43cba90ea14fa55ee41d8e28faee76b059a3bb9ca6b2dae6e7943b35\",\"claim_digest_alg\":\"sha256\",\"claim_digest_form\":\"sha256(canonicalJSON(claim))\",\"decompilation_artifact_id\":\"07f6e3956034d0bc5381444b140cea69bbac6eb9caa24bd4d4a6d365009ac441\",\"evidence\":[\"direct_call\"],\"extent\":{\"confidence\":\"inferred\",\"end\":\"0x2b8\",\"source\":\"next_function_start\"},\"graph_artifact_id\":\"d878c80d2904e659fab004b52495aecfbb9947cc5883b03951bb4fdae4b86ee1\",\"kind\":\"result.function\"}",
+      "id": "035b895206f5eec5e2763f813490532a0eea9a6cbbe3ec74323e3db6b1962de0",
+      "prev": "2950cf11baa186d44e70a2f581dc2d6ad7cfde02462912e86d7dbbc29c960829",
+      "seq": 11,
+      "sig": "e64ee757793d04c35a5b4cfe25eb9bfb0eb780bcf899c887360a1a73e549a983"
+    },
+    {
+      "body": "{\"address\":\"0x2c0\",\"binary_id\":\"2001b37adf87911fcd82a915bea68f02640dcd01c3b3635a3e0c89c8427e0ec3\",\"call_targets\":[],\"claim\":{\"assumptions\":0,\"decompilation_status\":\"complete\",\"graph_status\":\"complete\",\"status\":\"complete\"},\"claim_digest\":\"4ca5dd2dc678f339eb53bef87330cca45d31b40fd6218f931e696925372b8f4f\",\"claim_digest_alg\":\"sha256\",\"claim_digest_form\":\"sha256(canonicalJSON(claim))\",\"decompilation_artifact_id\":\"5c4fadd24b4d235abdca21c88f4f518661503678cacf6ac375676daa757b0163\",\"evidence\":[\"literal_branch\"],\"extent\":{\"confidence\":\"unknown\",\"end\":\"0x2d4\",\"source\":\"decoded_run\"},\"graph_artifact_id\":\"76aca1e2bddf02a5b37c7be850931063209b5cc60b4b965f9e56fbe24786ff6a\",\"kind\":\"result.function\"}",
+      "id": "2a03629fc11be379d1b7025c9e60d04a1f46d1d64b9bf13ae6d7d7875fbf913e",
+      "prev": "035b895206f5eec5e2763f813490532a0eea9a6cbbe3ec74323e3db6b1962de0",
+      "seq": 12,
+      "sig": "e6407870cb44b7733f693b3123e8e358beb4b88dd67205fbbf11039e0fe0320a"
+    },
+    {
+      "body": "{\"binary_id\":\"2001b37adf87911fcd82a915bea68f02640dcd01c3b3635a3e0c89c8427e0ec3\",\"bytes\":516,\"gap\":\"unexplored_ranges\",\"kind\":\"result.blindspot\",\"range_count\":6,\"ranges\":[{\"bytes\":444,\"end\":\"0x1bc\",\"start\":\"0x0\"},{\"bytes\":52,\"end\":\"0x1f4\",\"start\":\"0x1c0\"},{\"bytes\":4,\"end\":\"0x234\",\"start\":\"0x230\"},{\"bytes\":4,\"end\":\"0x254\",\"start\":\"0x250\"},{\"bytes\":8,\"end\":\"0x2c0\",\"start\":\"0x2b8\"},{\"bytes\":4,\"end\":\"0x2d8\",\"start\":\"0x2d4\"}],\"sweep_id\":\"f7ebcf5a9cffa878a293dd6777f437e2f32dafe8d6448165515adab6f0f89219\"}",
+      "id": "72e4abc0b6a515fdf44b21d28841ee21b7be5413efc22bae554d32f1bae32790",
+      "prev": "2a03629fc11be379d1b7025c9e60d04a1f46d1d64b9bf13ae6d7d7875fbf913e",
+      "seq": 13,
+      "sig": "f1d18666a11a45b3c94a5d0430abe0ad39eda1b41246a0ebea56c725a719a816"
+    },
+    {
+      "body": "{\"attributed_bytes\":284,\"attributed_percent\":\"39.010989010989015\",\"binary_id\":\"2001b37adf87911fcd82a915bea68f02640dcd01c3b3635a3e0c89c8427e0ec3\",\"file_backed_executable_bytes\":728,\"gap\":\"coverage_attribution\",\"kind\":\"result.blindspot\",\"scope\":\"file_backed_executable_mappings\",\"status\":\"partial\",\"sweep_id\":\"f7ebcf5a9cffa878a293dd6777f437e2f32dafe8d6448165515adab6f0f89219\",\"unattributed_bytes\":444}",
+      "id": "7817b2fd0ae219272f13f2a914b632e5877258bf1075d8ea09a1fa1b9f79864f",
+      "prev": "72e4abc0b6a515fdf44b21d28841ee21b7be5413efc22bae554d32f1bae32790",
+      "seq": 14,
+      "sig": "5d21dcdca71459bacc5b70f05b1013041d7e051728c7370461512b67e4c4eccd"
+    }
+  ],
+  "tier": "sealed",
+  "tip": "7817b2fd0ae219272f13f2a914b632e5877258bf1075d8ea09a1fa1b9f79864f"
+}

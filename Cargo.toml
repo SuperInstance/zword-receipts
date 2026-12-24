@@ -1,0 +1,37 @@
+[package]
+name = "zword-receipts"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.76"
+description = "Receipt chains as a layer: one sweep slice in, a verifiable receipt chain out, in stone-v1, qmr1, cellledger or cleanroom-v1 - selected by configuration, not by code."
+repository = "https://github.com/SuperInstance/zword-receipts"
+homepage = "https://superinstance.ai"
+license = "MIT"
+readme = "README.md"
+keywords = ["receipt", "chain", "provenance", "verification", "zword"]
+categories = ["encoding", "development-tools::debugging", "data-structures"]
+include = ["src/**/*", "spec/**/*", "vectors/**/*", "README.md", "LICENSE"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+hmac = "0.12"
+ed25519-dalek = { version = "2", features = ["pkcs8", "pem", "rand_core"] }
+pkcs8 = { version = "0.10", features = ["pem"] }
+rand_core = { version = "0.6", features = ["getrandom"] }
+
+[features]
+default = []
+# The cellledger dialect delegates to quilt-rust's own CellLedger. It is
+# optional because it pulls the quilt-core package and its dependency tree;
+# the conformance vectors for it ship either way.
+cellledger = ["dep:quilt-core"]
+
+[dependencies.quilt-core]
+git = "https://github.com/SuperInstance/quilt-rust"
+rev = "000fd4820ace3c93066abb5bde90c326da2272ba"
+optional = true
+
+[dev-dependencies]
+serde_json = "1"
