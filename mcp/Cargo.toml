@@ -13,7 +13,9 @@ categories = ["development-tools::debugging", "command-line-utilities"]
 
 [dependencies]
 serde_json = "1"
-zword-receipts = { version = "0.2.0", path = ".." }
+# The server works with the 0.2 layer and the 0.3 layer: the 0.3 layer
+# adds the graph, and the server does not need it to serve the chain.
+zword-receipts = { version = ">=0.2.0, <0.4.0", path = ".." }
 
 [dev-dependencies]
 serde_json = "1"

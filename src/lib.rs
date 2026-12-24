@@ -22,6 +22,7 @@
 pub mod append;
 pub mod canon;
 pub mod dialect;
+pub mod graph;
 pub mod hash;
 pub mod model;
 pub mod store;
@@ -34,6 +35,7 @@ pub use dialect::{
     CellLedgerBridge, Chain, Dialect, DialectConfig, EmitContext, Error, Keyring, Result,
     SigningKey, Tier,
 };
+pub use graph::{Edge, Graph, GraphVerdict, Node};
 pub use model::{BlindSpot, FunctionObservation, Receipt, SweepSlice};
 pub use store::Store;
 pub use verify::Verdict;

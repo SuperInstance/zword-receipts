@@ -18,6 +18,9 @@ jobs:
       - run: cargo test
       - run: cargo test --workspace
       - run: cargo test --no-default-features
+      # The graph index has an independent reader: it is written from the
+      # spec, not from the Rust, and it must reproduce the shipped vector.
+      - run: python3 conformance/verify_graph.py ./vectors
 
   lint:
     runs-on: ubuntu-latest

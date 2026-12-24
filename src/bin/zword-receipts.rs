@@ -30,6 +30,7 @@ fn main() -> ExitCode {
         "emit" => emit(&opts),
         "verify" => verify_chain(&opts),
         "vectors" => vectors(&opts),
+        "graph" => graph(&opts),
         other => Err(format!("unknown command '{other}'")),
     };
     match result {
@@ -47,7 +48,8 @@ fn usage() {
   zword-receipts mint-key --out <private.pem>
   zword-receipts emit --slice <dir> --config <file> --key <file> --out <dir>
   zword-receipts verify --chain <file> [--keyring <file>]
-  zword-receipts vectors --slice <dir> --out <dir>"
+  zword-receipts vectors --slice <dir> --out <dir>
+  zword-receipts graph --vector <file> --out <file>"
     );
 }
 
@@ -301,6 +303,18 @@ fn vectors(opts: &Options) -> Result<(), String> {
                 "canonical_digest": sha256_digest(&canonical_json(&Value::Array(chain.rows.clone()))),
             }),
         );
+        // The graph index is part of the contract, so it ships with the
+        // vectors: the index of the qmr1 chain.
+        if name == "qmr1" {
+            let index = zword_receipts::graph::Graph::index(&chain.rows)
+                .map_err(|e| e.to_string())?
+                .to_index();
+            fs::write(
+                out.join("graph.json"),
+                serde_json::to_string_pretty(&index).map_err(|e| e.to_string())?,
+            )
+            .map_err(|e| e.to_string())?;
+        }
     }
     // The cellledger vector is produced through the bridge, in the crate
     // that binds quilt-rust. If it is already here, keep it in the summary.
@@ -338,6 +352,35 @@ fn vectors(opts: &Options) -> Result<(), String> {
     )
     .map_err(|e| e.to_string())?;
     println!("wrote the vectors to {}", out.display());
+    Ok(())
+}
+
+/// Write the graph index of a chain: the index is derived from the chain,
+/// and it is checkable against it.
+fn graph(opts: &Options) -> Result<(), String> {
+    let vector = read_json(Path::new(opts.need("vector")?))?;
+    let rows: Vec<Value> = vector["rows"]
+        .as_array()
+        .cloned()
+        .ok_or_else(|| "the vector carries no rows".to_string())?;
+    let index = zword_receipts::graph::Graph::index(&rows)
+        .map_err(|e| e.to_string())?
+        .to_index();
+    let out = PathBuf::from(opts.need("out")?);
+    fs::write(
+        &out,
+        serde_json::to_string_pretty(&index).map_err(|e| e.to_string())?,
+    )
+    .map_err(|e| e.to_string())?;
+    println!(
+        "{}",
+        json!({
+            "nodes": index["nodes"].as_array().map(|n| n.len()).unwrap_or(0),
+            "edges": index["edges"].as_array().map(|e| e.len()).unwrap_or(0),
+            "chain": index["chain"],
+            "out": out.display().to_string(),
+        })
+    );
     Ok(())
 }
 

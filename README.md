@@ -65,6 +65,26 @@ seq, prev, id, signature — and refuses anything that fails it with a named
 code (`E_HASH_MISMATCH`, `E_PREV_MISMATCH`, `E_BAD_SIGNATURE`,
 `E_UNKNOWN_SIGNER`, …). The contract is [`spec/append.md`](spec/append.md).
 
+## The chain graph
+
+A receipt is not a row in a file: it is an edge in a graph. The layer builds
+that graph over a chain — **one edge per asserted fact, every edge naming the
+receipt that backs it** — so the chain stays the evidence trail and the index
+stays an index.
+
+```rust
+let graph = zword_receipts::Graph::index(&rows)?;      // derive it
+let edges = graph.incident("fn:<binary>@0x1bc");        // a hop, not a scan
+let index = graph.to_index();                           // the document
+let verdict = graph.verify_against(&rows);              // drift is detected
+```
+
+The index is a document (`spec/graph.md`), it ships as the vector
+`vectors/graph.json`, and `conformance/verify_graph.py` is an independent
+reader that reproduces it. The rows that named no stable identifier are
+listed by `unaddressed()`, out loud: a receipt is never a silence, and a
+label is not an id.
+
 ## The server
 
 The receipt chain is exposed over MCP by [`zword-receipts-mcp`](mcp/): read,

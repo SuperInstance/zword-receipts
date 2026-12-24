@@ -3,7 +3,7 @@ members = ["cellledger-bridge", "mcp"]
 
 [package]
 name = "zword-receipts"
-version = "0.2.0"
+version = "0.3.0"
 edition = "2021"
 rust-version = "1.76"
 description = "Receipt chains as a layer: one sweep slice in, a verifiable receipt chain out, in stone-v1, qmr1, cellledger or cleanroom-v1 - selected by configuration, not by code."

@@ -60,7 +60,9 @@ fn vectors() -> BTreeMap<String, Value> {
     for entry in fs::read_dir(&dir).unwrap() {
         let entry = entry.unwrap();
         let name = entry.file_name().to_string_lossy().to_string();
-        if name.ends_with(".json") && name != "summary.json" {
+        // The graph index ships beside the chain vectors, and it is not
+        // itself a chain: it is checked by tests/graph.rs.
+        if name.ends_with(".json") && name != "summary.json" && name != "graph.json" {
             let value: Value =
                 serde_json::from_str(&fs::read_to_string(entry.path()).unwrap()).unwrap();
             out.insert(name.trim_end_matches(".json").to_string(), value);
