@@ -17,7 +17,8 @@ use zword_receipts::model::SweepSlice;
 
 fn load_input() -> SweepSlice {
     let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("vectors/input");
-    let page: Value = serde_json::from_str(&fs::read_to_string(dir.join("page.json")).unwrap()).unwrap();
+    let page: Value =
+        serde_json::from_str(&fs::read_to_string(dir.join("page.json")).unwrap()).unwrap();
     let coverage: Value =
         serde_json::from_str(&fs::read_to_string(dir.join("coverage.json")).unwrap()).unwrap();
     let ranges: Value =
@@ -86,7 +87,11 @@ fn every_vector_still_matches() {
             .map(|s| s == "hmac-sha256")
             .unwrap_or(false)
             || config.dialect == "cleanroom-v1";
-        let key = if sealed { symmetric_key() } else { asymmetric_key() };
+        let key = if sealed {
+            symmetric_key()
+        } else {
+            asymmetric_key()
+        };
         let chain = zword_receipts::emit(&config, &slice, &key).unwrap();
 
         assert_eq!(
@@ -95,7 +100,11 @@ fn every_vector_still_matches() {
             "{name}: the tip moved"
         );
         let expected: Vec<Value> = vector["rows"].as_array().unwrap().clone();
-        assert_eq!(chain.rows.len(), expected.len(), "{name}: the row count moved");
+        assert_eq!(
+            chain.rows.len(),
+            expected.len(),
+            "{name}: the row count moved"
+        );
         for (index, (mine, theirs)) in chain.rows.iter().zip(expected.iter()).enumerate() {
             assert_eq!(
                 canonical_json(mine),
@@ -123,7 +132,10 @@ fn the_blind_spots_are_rows() {
     let coverage = &slice.blind_spots[1];
     assert_eq!(coverage.gap, "coverage_attribution");
     assert_eq!(coverage.fields["attributed_bytes"], serde_json::json!(284));
-    assert_eq!(coverage.fields["unattributed_bytes"], serde_json::json!(444));
+    assert_eq!(
+        coverage.fields["unattributed_bytes"],
+        serde_json::json!(444)
+    );
     assert_eq!(
         coverage.fields["file_backed_executable_bytes"],
         serde_json::json!(728)
@@ -133,10 +145,9 @@ fn the_blind_spots_are_rows() {
 #[test]
 fn a_sealed_chain_is_not_exported() {
     let slice = load_input();
-    let config = DialectConfig::from_json(
-        r#"{"dialect":"cleanroom-v1","options":{"producer":"test"}}"#,
-    )
-    .unwrap();
+    let config =
+        DialectConfig::from_json(r#"{"dialect":"cleanroom-v1","options":{"producer":"test"}}"#)
+            .unwrap();
     let chain = zword_receipts::emit(&config, &slice, &symmetric_key()).unwrap();
     assert_eq!(chain.tier, zword_receipts::Tier::Sealed);
     assert!(!chain.exportable, "a sealed chain must not be exportable");

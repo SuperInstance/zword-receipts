@@ -109,5 +109,6 @@ fn load_slice(dir: &PathBuf) -> Result<SweepSlice, String> {
             }
         }
     }
-    SweepSlice::from_zword(&page, Some(&coverage), Some(&ranges), &graphs).map_err(|e| e.to_string())
+    SweepSlice::from_zword(&page, Some(&coverage), Some(&ranges), &graphs)
+        .map_err(|e| e.to_string())
 }

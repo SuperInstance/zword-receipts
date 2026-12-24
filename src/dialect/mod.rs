@@ -123,9 +123,11 @@ impl SigningKey {
     /// The public half, when the key has one.
     pub fn public_pem(&self) -> Option<String> {
         match self {
-            SigningKey::Ed25519(key) => {
-                Some(key.verifying_key().to_public_key_pem(pkcs8::LineEnding::LF).ok()?)
-            }
+            SigningKey::Ed25519(key) => Some(
+                key.verifying_key()
+                    .to_public_key_pem(pkcs8::LineEnding::LF)
+                    .ok()?,
+            ),
             SigningKey::Hmac(_) => None,
         }
     }
@@ -171,7 +173,8 @@ impl SigningKey {
         match self {
             SigningKey::Ed25519(_) => self.sign(message),
             SigningKey::Hmac(_) => Err(Error::Key(
-                "this dialect needs an asymmetric key: a symmetric key cannot carry an open chain".into(),
+                "this dialect needs an asymmetric key: a symmetric key cannot carry an open chain"
+                    .into(),
             )),
         }
     }

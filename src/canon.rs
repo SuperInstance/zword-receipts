@@ -130,7 +130,10 @@ mod tests {
     #[test]
     fn whole_floats_lose_their_marker() {
         assert_eq!(canonical_json(&json!(85.0)), "85");
-        assert_eq!(canonical_json(&json!(39.010989010989015)), "39.010989010989015");
+        assert_eq!(
+            canonical_json(&json!(39.010989010989015)),
+            "39.010989010989015"
+        );
     }
 
     #[test]

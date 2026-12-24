@@ -13,7 +13,8 @@ use zword_receipts::model::SweepSlice;
 use zword_receipts_cellledger::QuiltLedgerBridge;
 
 fn load_slice(dir: &Path) -> SweepSlice {
-    let page: Value = serde_json::from_str(&fs::read_to_string(dir.join("page.json")).unwrap()).unwrap();
+    let page: Value =
+        serde_json::from_str(&fs::read_to_string(dir.join("page.json")).unwrap()).unwrap();
     let coverage: Value =
         serde_json::from_str(&fs::read_to_string(dir.join("coverage.json")).unwrap()).unwrap();
     let ranges: Value =

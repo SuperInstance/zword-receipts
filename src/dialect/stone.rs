@@ -29,8 +29,7 @@ impl Dialect for Stone {
         let mut rows: Vec<Value> = Vec::new();
         rows.push(header(slice, ctx));
 
-        let mut seq = 1;
-        for receipt in slice.receipts() {
+        for (seq, receipt) in (1..).zip(slice.receipts()) {
             let mut row = Map::new();
             row.insert("kind".into(), json!(receipt.kind()));
             row.insert("seq".into(), json!(seq));
@@ -41,7 +40,6 @@ impl Dialect for Stone {
                 }
             }
             rows.push(Value::Object(row));
-            seq += 1;
         }
 
         seal(&mut rows);
@@ -59,7 +57,10 @@ impl Dialect for Stone {
         sign_row.insert("tip".into(), json!(tip));
         sign_row.insert(
             "sig".into(),
-            json!(signature.iter().map(|b| format!("{b:02x}")).collect::<String>()),
+            json!(signature
+                .iter()
+                .map(|b| format!("{b:02x}"))
+                .collect::<String>()),
         );
         let mut sign_row = Value::Object(sign_row);
         let hash = hash_of(&sign_row, &tip);
@@ -195,7 +196,10 @@ pub fn blind_spots_of(rows: &[Value]) -> Vec<&Value> {
 /// The receipts a chain carries, kept for symmetry with `receipts_of`.
 pub fn kinds(rows: &[Value]) -> Vec<String> {
     rows.iter()
-        .filter_map(|r| r.get("kind").and_then(|k| k.as_str()).map(|s| s.to_string()))
+        .filter_map(|r| {
+            r.get("kind")
+                .and_then(|k| k.as_str())
+                .map(|s| s.to_string())
+        })
         .collect()
 }
-

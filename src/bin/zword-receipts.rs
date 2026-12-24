@@ -78,8 +78,7 @@ impl Options {
     }
 
     fn need(&self, key: &str) -> Result<&String, String> {
-        self.get(key)
-            .ok_or_else(|| format!("'--{key}' is needed"))
+        self.get(key).ok_or_else(|| format!("'--{key}' is needed"))
     }
 }
 
@@ -126,11 +125,13 @@ fn load_slice(dir: &str) -> Result<SweepSlice, String> {
             }
         }
     }
-    SweepSlice::from_zword(&page, coverage.as_ref(), ranges.as_ref(), &graphs).map_err(|e| e.to_string())
+    SweepSlice::from_zword(&page, coverage.as_ref(), ranges.as_ref(), &graphs)
+        .map_err(|e| e.to_string())
 }
 
 fn read_json(path: &Path) -> Result<Value, String> {
-    let text = fs::read_to_string(path).map_err(|e| format!("cannot read {}: {e}", path.display()))?;
+    let text =
+        fs::read_to_string(path).map_err(|e| format!("cannot read {}: {e}", path.display()))?;
     serde_json::from_str(&text).map_err(|e| format!("cannot parse {}: {e}", path.display()))
 }
 
@@ -232,7 +233,10 @@ fn vectors(opts: &Options) -> Result<(), String> {
     fs::create_dir_all(&out).map_err(|e| e.to_string())?;
 
     let dialects = [
-        ("stone-v1", json!({"dialect": "stone-v1", "options": {"producer": "zword-receipts"}})),
+        (
+            "stone-v1",
+            json!({"dialect": "stone-v1", "options": {"producer": "zword-receipts"}}),
+        ),
         (
             "qmr1",
             json!({"dialect": "qmr1", "options": {"producer": "zword-receipts", "id_alg": "sha256", "sig_alg": "ed25519"}}),
@@ -302,10 +306,9 @@ fn vectors(opts: &Options) -> Result<(), String> {
     // that binds quilt-rust. If it is already here, keep it in the summary.
     let cellledger = out.join("cellledger.json");
     if cellledger.exists() {
-        let value: Value = serde_json::from_str(
-            &fs::read_to_string(&cellledger).map_err(|e| e.to_string())?,
-        )
-        .map_err(|e| e.to_string())?;
+        let value: Value =
+            serde_json::from_str(&fs::read_to_string(&cellledger).map_err(|e| e.to_string())?)
+                .map_err(|e| e.to_string())?;
         summary.insert(
             "cellledger".to_string(),
             json!({

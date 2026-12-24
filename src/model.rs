@@ -66,7 +66,10 @@ impl FunctionObservation {
             json!(sha256_hex(canonical_json(&claim).as_bytes())),
         );
         row.insert("claim_digest_alg".into(), json!("sha256"));
-        row.insert("claim_digest_form".into(), json!("sha256(canonicalJSON(claim))"));
+        row.insert(
+            "claim_digest_form".into(),
+            json!("sha256(canonicalJSON(claim))"),
+        );
         if let Some(blocker) = &self.blocker {
             let mut b = Map::new();
             b.insert("reason".into(), json!(blocker));
@@ -143,6 +146,9 @@ impl BlindSpot {
 
 /// One receipt, in the layer's own vocabulary.
 #[derive(Clone, Debug)]
+// The function observation is the larger of the two by a wide margin, and
+// receipts are held in a list rather than boxed one at a time.
+#[allow(clippy::large_enum_variant)]
 pub enum Receipt {
     Function(FunctionObservation),
     BlindSpot(BlindSpot),
@@ -261,13 +267,12 @@ impl SweepSlice {
                 graph_status: result
                     .get("graph_status")
                     .and_then(|s| s.as_str())
-                    .or_else(|| {
-                        graph
-                            .and_then(|g| g.get("status"))
-                            .and_then(|s| s.as_str())
-                    })
+                    .or_else(|| graph.and_then(|g| g.get("status")).and_then(|s| s.as_str()))
                     .map(|s| s.to_string()),
-                assumptions: result.get("assumptions").and_then(|a| a.as_u64()).unwrap_or(0),
+                assumptions: result
+                    .get("assumptions")
+                    .and_then(|a| a.as_u64())
+                    .unwrap_or(0),
                 blocker: warnings
                     .first()
                     .and_then(|w| w.as_str())

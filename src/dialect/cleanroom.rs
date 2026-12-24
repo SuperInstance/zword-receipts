@@ -16,8 +16,7 @@ use crate::hash::sha256_hex;
 use crate::model::SweepSlice;
 use serde_json::{json, Map, Value};
 
-pub const GENESIS_PREV: &str =
-    "0000000000000000000000000000000000000000000000000000000000000000";
+pub const GENESIS_PREV: &str = "0000000000000000000000000000000000000000000000000000000000000000";
 
 pub struct Cleanroom;
 
@@ -56,13 +55,11 @@ impl Dialect for Cleanroom {
         header.insert("alg".into(), json!("cleanroom-v1"));
         header.insert("subject".into(), Value::Object(subject));
 
-        let mut seq = 1;
-        let (row, id) = self.row(seq, &prev, &Value::Object(header), ctx)?;
+        let (row, id) = self.row(1, &prev, &Value::Object(header), ctx)?;
         rows.push(row);
         prev = id;
-        seq += 1;
 
-        for receipt in slice.receipts() {
+        for (seq, receipt) in (2..).zip(slice.receipts()) {
             let mut body = Map::new();
             body.insert("kind".into(), json!(receipt.kind()));
             if let Some(map) = receipt.content().as_object() {
@@ -73,7 +70,6 @@ impl Dialect for Cleanroom {
             let (row, id) = self.row(seq, &prev, &Value::Object(body), ctx)?;
             rows.push(row);
             prev = id;
-            seq += 1;
         }
 
         Ok(Chain {
@@ -117,7 +113,10 @@ impl Cleanroom {
         row.insert("id".into(), json!(id.clone()));
         row.insert(
             "sig".into(),
-            json!(signature.iter().map(|b| format!("{b:02x}")).collect::<String>()),
+            json!(signature
+                .iter()
+                .map(|b| format!("{b:02x}"))
+                .collect::<String>()),
         );
         Ok((Value::Object(row), id))
     }

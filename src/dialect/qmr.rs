@@ -13,8 +13,7 @@ use crate::model::SweepSlice;
 use serde_json::{json, Map, Value};
 
 /// The prev of the first receipt: 64 zeros.
-pub const GENESIS_PREV: &str =
-    "0000000000000000000000000000000000000000000000000000000000000000";
+pub const GENESIS_PREV: &str = "0000000000000000000000000000000000000000000000000000000000000000";
 
 /// How the id is computed.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -53,7 +52,11 @@ impl Qmr {
         {
             "ed25519" => SigAlg::Ed25519,
             "hmac-sha256" => SigAlg::Hmac,
-            other => return Err(Error::Config(format!("unknown signature algorithm '{other}'"))),
+            other => {
+                return Err(Error::Config(format!(
+                    "unknown signature algorithm '{other}'"
+                )))
+            }
         };
         Ok(Qmr { id_alg, sig_alg })
     }
@@ -142,8 +145,7 @@ impl Dialect for Qmr {
         rows.push(row);
         prev = id;
 
-        let mut seq = 2;
-        for receipt in slice.receipts() {
+        for (seq, receipt) in (2..).zip(slice.receipts()) {
             let mut body = Map::new();
             body.insert("kind".into(), json!(receipt.kind()));
             if let Some(map) = receipt.content().as_object() {
@@ -154,7 +156,6 @@ impl Dialect for Qmr {
             let (row, id) = self.row(seq, &prev, &Value::Object(body), ctx)?;
             rows.push(row);
             prev = id;
-            seq += 1;
         }
 
         Ok(Chain {

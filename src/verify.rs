@@ -139,7 +139,10 @@ fn verify_qmr(rows: &[Value], public_key_pem: Option<&str>) -> Verdict {
     let mut prev = crate::dialect::qmr::GENESIS_PREV.to_string();
     let mut last_id = prev.clone();
     for (index, row) in rows.iter().enumerate() {
-        let seq = row.get("seq").and_then(|s| s.as_u64()).unwrap_or(index as u64 + 1);
+        let seq = row
+            .get("seq")
+            .and_then(|s| s.as_u64())
+            .unwrap_or(index as u64 + 1);
         let body = row.get("body").cloned().unwrap_or(Value::Null);
         let preimage = format!("qmr1:{seq}:{prev}:{}", canonical_json(&body));
         let expected = sha256_hex(preimage.as_bytes());
@@ -204,7 +207,10 @@ fn verify_cleanroom(rows: &[Value]) -> Verdict {
     let mut prev = crate::dialect::cleanroom::GENESIS_PREV.to_string();
     let mut last_id = prev.clone();
     for (index, row) in rows.iter().enumerate() {
-        let seq = row.get("seq").and_then(|s| s.as_u64()).unwrap_or(index as u64 + 1);
+        let seq = row
+            .get("seq")
+            .and_then(|s| s.as_u64())
+            .unwrap_or(index as u64 + 1);
         let bytes = row.get("body").and_then(|b| b.as_str()).unwrap_or("");
         let preimage = format!("cleanroom-v1:{seq}:{prev}:{bytes}");
         let expected = sha256_hex(preimage.as_bytes());
