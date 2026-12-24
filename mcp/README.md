@@ -79,6 +79,9 @@ it is checked, not asserted.
 ## Run it
 
 ```bash
+# from the registry
+cargo install zword-receipts-mcp --version 0.2.0
+
 # the server needs its own key: a PKCS8 PEM for an open chain, a raw secret
 # for a sealed one
 zword-receipts-mcp --key producer.key.pem --store store.jsonl --own own-chain.jsonl
