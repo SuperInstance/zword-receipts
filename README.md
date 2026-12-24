@@ -48,6 +48,29 @@ A config is a small document:
 {"dialect": "stone-v1", "options": {"producer": "zword-receipts-lab"}}
 ```
 
+## The append path
+
+A chain is not only emitted: it is **appended to**. The layer owns that path,
+so the server never reimplements the seal:
+
+```rust
+let policy = ChainPolicy::new(IdAlg::Sha256, SigAlg::Ed25519)
+    .with_signer(producer)
+    .with_signer(model);
+let outcome = zword_receipts::append_row(&mut rows, receipt, &policy)?;
+```
+
+The client signs the whole row; the layer checks it in one order — structure,
+seq, prev, id, signature — and refuses anything that fails it with a named
+code (`E_HASH_MISMATCH`, `E_PREV_MISMATCH`, `E_BAD_SIGNATURE`,
+`E_UNKNOWN_SIGNER`, …). The contract is [`spec/append.md`](spec/append.md).
+
+## The server
+
+The receipt chain is exposed over MCP by [`zword-receipts-mcp`](mcp/): read,
+verify and append over stdio JSON-RPC 2.0, with no SDK. It holds two chains,
+and a verification row is written to its own chain, never to the chain being
+verified.
 ## The CellLedger bridge
 
 The `cellledger` dialect delegates to quilt-rust's own `CellLedger`, and the

@@ -1,5 +1,5 @@
 [workspace]
-members = ["cellledger-bridge"]
+members = ["cellledger-bridge", "mcp"]
 
 [package]
 name = "zword-receipts"

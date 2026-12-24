@@ -1,0 +1,19 @@
+[package]
+name = "zword-receipts-mcp"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.76"
+description = "The receipt chain over MCP: read, verify and append, over stdio JSON-RPC 2.0, with no SDK."
+repository = "https://github.com/SuperInstance/zword-receipts"
+homepage = "https://superinstance.ai"
+license = "MIT"
+readme = "README.md"
+keywords = ["mcp", "receipt", "chain", "provenance", "zword"]
+categories = ["development-tools::debugging", "command-line-utilities"]
+
+[dependencies]
+serde_json = "1"
+zword-receipts = { version = "0.2.0", path = ".." }
+
+[dev-dependencies]
+serde_json = "1"
