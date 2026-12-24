@@ -74,6 +74,12 @@ fn every_vector_still_matches() {
     for (name, vector) in vectors() {
         let config_text = canonical_json(&vector["config"]);
         let config = DialectConfig::from_json(&config_text).unwrap();
+        // The cellledger vector is produced through the bridge, which lives in
+        // the crate that binds quilt-rust. It is checked there, by
+        // quilt-rust's own verifier.
+        if config.dialect == "cellledger" {
+            continue;
+        }
         let sealed = config
             .option("sig_alg")
             .and_then(|v| v.as_str())

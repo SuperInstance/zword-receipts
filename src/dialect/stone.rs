@@ -25,7 +25,7 @@ impl Dialect for Stone {
         Tier::Open
     }
 
-    fn emit(&self, slice: &SweepSlice, ctx: &EmitContext) -> Result<Chain> {
+    fn emit(&self, slice: &SweepSlice, ctx: &mut EmitContext) -> Result<Chain> {
         let mut rows: Vec<Value> = Vec::new();
         rows.push(header(slice, ctx));
 

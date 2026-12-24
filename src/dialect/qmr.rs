@@ -122,7 +122,7 @@ impl Dialect for Qmr {
         self.tier_of()
     }
 
-    fn emit(&self, slice: &SweepSlice, ctx: &EmitContext) -> Result<Chain> {
+    fn emit(&self, slice: &SweepSlice, ctx: &mut EmitContext) -> Result<Chain> {
         let tier = self.tier_of();
         let mut rows: Vec<Value> = Vec::new();
         let mut prev = GENESIS_PREV.to_string();

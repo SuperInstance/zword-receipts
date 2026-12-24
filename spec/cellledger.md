@@ -29,8 +29,28 @@ against the vectors.
 The one difference from the other dialects: a CellLedger entry carries a
 timestamp, and this dialect inherits that from the format it delegates to.
 
-## The feature
+## The bridge
 
-Building this dialect pulls `quilt-core`, so it sits behind the `cellledger`
-feature. The conformance vectors for it ship either way, so the delegation can
-be checked without building `quilt-core`.
+The layer does not depend on quilt-rust. It asks a **`CellLedgerBridge`** — supplied by the
+caller — to start a chain, to record each double entry, and to report the
+entries and the chain hash:
+
+```rust
+pub trait CellLedgerBridge {
+    fn new_chain(&mut self, cell_id: &str, genesis: Value, ts: u64);
+    fn record(&mut self, input: Value, output: Value, ts: u64);
+    fn entries(&self) -> Vec<Value>;
+    fn chain_hash(&self) -> String;
+}
+```
+
+The bridge lives in its own crate, `zword-receipts-cellledger`, which binds
+`quilt_core::ledger::CellLedger`. It is **not published**: `quilt-core` on
+crates.io is a *different* crate from the same family (the polyformalism core
+traits), and quilt-rust's ledger package is not on crates.io under a name of its
+own — so a published dependency on `quilt-core 0.1.0` would silently be the
+wrong code. The dependency belongs in the crate that binds quilt-rust, and
+nowhere else.
+
+The conformance vector for this dialect ships here anyway, so the delegation can
+be checked without building quilt-rust at all.

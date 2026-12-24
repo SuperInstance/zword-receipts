@@ -14,6 +14,8 @@ pub mod cleanroom;
 pub mod qmr;
 pub mod stone;
 
+pub use cellledger::CellLedgerBridge;
+
 /// Who may verify a chain. The two tiers of doc 28: an open chain is evidence
 /// to anyone, a sealed chain is evidence inside the room that produced it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -121,7 +123,9 @@ impl SigningKey {
     /// The public half, when the key has one.
     pub fn public_pem(&self) -> Option<String> {
         match self {
-            SigningKey::Ed25519(key) => Some(key.verifying_key().to_public_key_pem(pkcs8::LineEnding::LF).ok()?),
+            SigningKey::Ed25519(key) => {
+                Some(key.verifying_key().to_public_key_pem(pkcs8::LineEnding::LF).ok()?)
+            }
             SigningKey::Hmac(_) => None,
         }
     }
@@ -174,7 +178,6 @@ impl SigningKey {
 }
 
 /// What the producer is doing.
-#[derive(Clone)]
 pub struct EmitContext {
     pub producer: String,
     pub key: SigningKey,
@@ -182,6 +185,9 @@ pub struct EmitContext {
     /// timestamp. The layer's own dialects carry none: wall-clock inside
     /// hashed content is forbidden.
     pub ts: u64,
+    /// The bridge for the dialects that delegate to a format this crate does
+    /// not own. `cellledger` needs one; the others ignore it.
+    pub bridge: Option<Box<dyn CellLedgerBridge>>,
 }
 
 /// The published half of a key: enough to verify, never enough to sign.
@@ -215,8 +221,10 @@ pub trait Dialect {
     /// The tier this dialect produces. Fixed per dialect: the tier is not a
     /// flag a producer can flip.
     fn tier(&self) -> Tier;
-    /// Turn a slice into a chain.
-    fn emit(&self, slice: &SweepSlice, ctx: &EmitContext) -> Result<Chain>;
+    /// Turn a slice into a chain. The context is mutable because the
+    /// dialects that delegate to a format this crate does not own hold a
+    /// mutable bridge in it.
+    fn emit(&self, slice: &SweepSlice, ctx: &mut EmitContext) -> Result<Chain>;
 }
 
 /// The configuration that selects a dialect.
@@ -228,8 +236,8 @@ pub struct DialectConfig {
 
 impl DialectConfig {
     pub fn from_json(text: &str) -> Result<Self> {
-        let value: Value =
-            serde_json::from_str(text).map_err(|e| Error::Config(format!("cannot read the config: {e}")))?;
+        let value: Value = serde_json::from_str(text)
+            .map_err(|e| Error::Config(format!("cannot read the config: {e}")))?;
         let dialect = value
             .get("dialect")
             .and_then(|d| d.as_str())

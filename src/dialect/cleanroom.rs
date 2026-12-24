@@ -36,7 +36,7 @@ impl Dialect for Cleanroom {
         Tier::Sealed
     }
 
-    fn emit(&self, slice: &SweepSlice, ctx: &EmitContext) -> Result<Chain> {
+    fn emit(&self, slice: &SweepSlice, ctx: &mut EmitContext) -> Result<Chain> {
         if matches!(ctx.key, super::SigningKey::Ed25519(_)) {
             return Err(Error::Key(
                 "cleanroom-v1 is sealed: it needs a symmetric key".into(),

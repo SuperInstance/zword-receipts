@@ -1,5 +1,12 @@
 {
   "dialects": {
+    "cellledger": {
+      "canonical_digest": "be7649684a09530d508cd0ad99c25158aff11333cd06b70d422c4b45679644f6",
+      "note": "produced through the bridge; checked by quilt-rust's own verifier",
+      "rows": 13,
+      "tier": "open",
+      "tip": "f103f4e889c69d5cf7449da4b274f090cb936b0198458659717ba16479184f75"
+    },
     "cleanroom-v1": {
       "canonical_digest": "646dd4e19969c55cf467a5e2f19969b91506287a43fca32ff9bb10dc9c24cfde",
       "rows": 14,

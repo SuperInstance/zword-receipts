@@ -2269,9 +2269,17 @@ dependencies = [
  "ed25519-dalek",
  "hmac",
  "pkcs8",
- "quilt-core",
  "rand_core 0.6.4",
  "serde",
  "serde_json",
  "sha2",
+]
+
+[[package]]
+name = "zword-receipts-cellledger"
+version = "0.1.0"
+dependencies = [
+ "quilt-core",
+ "serde_json",
+ "zword-receipts",
 ]

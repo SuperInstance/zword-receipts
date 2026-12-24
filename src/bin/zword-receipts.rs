@@ -298,6 +298,28 @@ fn vectors(opts: &Options) -> Result<(), String> {
             }),
         );
     }
+    // The cellledger vector is produced through the bridge, in the crate
+    // that binds quilt-rust. If it is already here, keep it in the summary.
+    let cellledger = out.join("cellledger.json");
+    if cellledger.exists() {
+        let value: Value = serde_json::from_str(
+            &fs::read_to_string(&cellledger).map_err(|e| e.to_string())?,
+        )
+        .map_err(|e| e.to_string())?;
+        summary.insert(
+            "cellledger".to_string(),
+            json!({
+                "rows": value["row_count"],
+                "tip": value["tip"],
+                "tier": value["tier"],
+                "canonical_digest": sha256_digest(&canonical_json(&Value::Array(
+                    value["rows"].as_array().cloned().unwrap_or_default(),
+                ))),
+                "note": "produced through the bridge; checked by quilt-rust's own verifier",
+            }),
+        );
+    }
+
     fs::write(
         out.join("summary.json"),
         serde_json::to_string_pretty(&json!({

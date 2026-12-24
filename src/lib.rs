@@ -12,7 +12,7 @@
 //! |---|---|---|
 //! | `stone-v1` | open | the forward format: a `stone.header` row 0, sha256 over `canonicalJSON([prev, row minus row_hash])`, an ed25519 tip signature |
 //! | `qmr1` | sealed or open | five-field receipts: `{seq, prev, body, id, sig}` |
-//! | `cellledger` | open | delegated to quilt-rust's own `CellLedger` - never reimplemented |
+//! | `cellledger` | open | delegated to quilt-rust's own `CellLedger`, through a bridge the caller supplies |
 //! | `cleanroom-v1` | sealed, always | hashes the literal bytes the row carries, so it has no canonicalisation rule to get wrong |
 //!
 //! The blind-spot rows are not optional: the layer derives them from the
@@ -25,18 +25,32 @@ pub mod hash;
 pub mod model;
 pub mod verify;
 
-pub use verify::Verdict;
-
-pub use dialect::{Chain, Dialect, DialectConfig, EmitContext, Error, Keyring, Result, SigningKey, Tier};
+pub use dialect::{
+    CellLedgerBridge, Chain, Dialect, DialectConfig, EmitContext, Error, Keyring, Result,
+    SigningKey, Tier,
+};
 pub use model::{BlindSpot, FunctionObservation, Receipt, SweepSlice};
+pub use verify::Verdict;
 
 /// Emit a chain for `slice` in the dialect named by `config`.
 pub fn emit(config: &DialectConfig, slice: &SweepSlice, key: &SigningKey) -> Result<Chain> {
+    emit_with_bridge(config, slice, key, None)
+}
+
+/// Emit a chain, with a bridge for the dialects that delegate to a format
+/// this crate does not own.
+pub fn emit_with_bridge(
+    config: &DialectConfig,
+    slice: &SweepSlice,
+    key: &SigningKey,
+    bridge: Option<Box<dyn CellLedgerBridge>>,
+) -> Result<Chain> {
     let dialect = config.build(key)?;
-    let ctx = EmitContext {
+    let mut ctx = EmitContext {
         producer: config.producer().to_string(),
         key: key.clone(),
         ts: config.ts(),
+        bridge,
     };
-    dialect.emit(slice, &ctx)
+    dialect.emit(slice, &mut ctx)
 }

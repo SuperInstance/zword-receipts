@@ -48,17 +48,26 @@ A config is a small document:
 {"dialect": "stone-v1", "options": {"producer": "zword-receipts-lab"}}
 ```
 
-## The CellLedger feature
+## The CellLedger bridge
 
-The `cellledger` dialect pulls `quilt-core` from git, so it sits behind the
-feature:
+The `cellledger` dialect delegates to quilt-rust's own `CellLedger`, and the
+layer never reimplements its seal. The layer depends on no ledger code: it asks
+a **`CellLedgerBridge`**, which the caller supplies, to start the chain, record
+the double entries and report the chain hash.
 
-```bash
-cargo build --features cellledger
+```rust
+let chain = zword_receipts::emit_with_bridge(
+    &config, &slice, &key, Some(Box::new(QuiltLedgerBridge::new())),
+)?;
 ```
 
-The conformance vectors for it ship either way, so the delegation can be
-checked without building `quilt-core`.
+The bridge that binds quilt-rust's ledger is its own crate
+(`zword-receipts-cellledger`), and it is deliberately unpublished: `quilt-core`
+on crates.io is a different crate from the same family, so a published
+dependency on it would silently be the wrong code.
+
+The conformance vector for the dialect ships here either way, so the delegation
+can be checked without building quilt-rust at all.
 
 ## Conformance
 
