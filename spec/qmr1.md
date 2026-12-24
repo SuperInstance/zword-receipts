@@ -28,6 +28,21 @@ Exactly five fields, no more and no fewer:
   sig = ed25519("qmr1:sig:" + id, key)              (the asymmetric variant)
   ```
 
+## The append
+
+A row is added to a chain by the append contract, which is
+`spec/append.md`: the client signs the whole row, the server checks it in one
+order - structure, seq, prev, id, signature - and refuses anything that fails
+it with a named code. The id of an appended row is computed exactly as it is
+for an emitted row, so a chain that was appended to verifies by the same
+rules as a chain that was written in one piece.
+
+## The optional signer field
+
+`sigKeyFp` - 64 lowercase hex - names the signer of a row: sha256 over the
+signers canonical SPKI PEM. It is the only field beyond the five, it is
+optional, and it never changes the id. A row without it is signed by the
+chains own key.
 ## The tier
 
 Row 0 declares it, in the body: `{"kind":"receipt.header","tier":"open"…}`.

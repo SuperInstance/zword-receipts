@@ -22,6 +22,18 @@ pub enum IdAlg {
     Canary,
 }
 
+/// The id of one receipt, under a given id algorithm.
+///
+/// The preimage is the portable one: the same string shape whatever the id
+/// algorithm is, so a chain can be re-hashed row by row.
+pub fn id_of(id_alg: IdAlg, seq: u64, prev: &str, body: &Value) -> String {
+    let preimage = format!("qmr1:{seq}:{prev}:{}", canonical_json(body));
+    match id_alg {
+        IdAlg::Sha256 => sha256_hex(preimage.as_bytes()),
+        IdAlg::Canary => fnv1a64_hex(&preimage),
+    }
+}
+
 /// How the signature is made.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum SigAlg {
@@ -72,11 +84,7 @@ impl Qmr {
 
     /// The id of one receipt.
     pub fn id_of(&self, seq: u64, prev: &str, body: &Value) -> String {
-        let preimage = format!("qmr1:{seq}:{prev}:{}", canonical_json(body));
-        match self.id_alg {
-            IdAlg::Sha256 => sha256_hex(preimage.as_bytes()),
-            IdAlg::Canary => fnv1a64_hex(&preimage),
-        }
+        id_of(self.id_alg, seq, prev, body)
     }
 
     /// The signature over one id.

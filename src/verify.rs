@@ -4,7 +4,9 @@
 //! bad. A verifier that reports "verified" for both at once is the thing this
 //! crate exists to avoid.
 
+use crate::append::ChainPolicy;
 use crate::canon::canonical_json;
+use crate::dialect::qmr::SigAlg;
 use crate::dialect::stone;
 use crate::hash::sha256_hex;
 use serde_json::Value;
@@ -60,6 +62,106 @@ pub fn verify(rows: &[Value], public_key_pem: Option<&str>) -> Verdict {
             signature_why: None,
         },
     }
+}
+
+/// Verify a chain under an explicit policy.
+///
+/// A chain with more than one signer - the producer rows and the rows a
+/// model added - verifies only when every row verifies under a key the chain
+/// trusts. The policy says which keys those are, and how the ids and the
+/// signatures are made.
+pub fn verify_with_policy(rows: &[Value], policy: &ChainPolicy) -> Verdict {
+    match detect(rows) {
+        Some("qmr1") => verify_qmr_with_policy(rows, policy),
+        Some("cleanroom-v1") => verify_cleanroom(rows),
+        _ => verify(rows, None),
+    }
+}
+
+fn verify_qmr_with_policy(rows: &[Value], policy: &ChainPolicy) -> Verdict {
+    let mut chain_ok = true;
+    let mut why = None;
+    let mut prev = crate::dialect::qmr::GENESIS_PREV.to_string();
+    let mut last_id = prev.clone();
+    for (index, row) in rows.iter().enumerate() {
+        let seq = row
+            .get("seq")
+            .and_then(|s| s.as_u64())
+            .unwrap_or(index as u64 + 1);
+        let body = row.get("body").cloned().unwrap_or(Value::Null);
+        let row_prev = row.get("prev").and_then(|p| p.as_str()).unwrap_or("");
+        if row_prev != prev {
+            chain_ok = false;
+            why = Some(format!("prev mismatch at row {index}"));
+            break;
+        }
+        let expected = crate::dialect::qmr::id_of(policy.id_alg, seq, row_prev, &body);
+        let stored = row.get("id").and_then(|i| i.as_str()).unwrap_or("");
+        if stored != expected {
+            chain_ok = false;
+            why = Some(format!("id mismatch at row {index}"));
+            break;
+        }
+        prev = expected.clone();
+        last_id = expected;
+    }
+    let (signature_ok, signature_why, covers_tip) = if chain_ok {
+        verify_qmr_signatures(rows, policy)
+    } else {
+        (
+            false,
+            Some("the chain breaks before the signatures can be read".to_string()),
+            false,
+        )
+    };
+    Verdict {
+        dialect: "qmr1".into(),
+        chain_ok,
+        signature_ok,
+        covers_tip,
+        tip: Some(last_id),
+        links: rows.len(),
+        why,
+        signature_why,
+    }
+}
+
+/// The signatures, row by row. A row that names its signer is checked under
+/// that signer; a row that does not is checked under every key the chain
+/// trusts. A row signed by a key the chain does not trust fails.
+fn verify_qmr_signatures(rows: &[Value], policy: &ChainPolicy) -> (bool, Option<String>, bool) {
+    for (index, row) in rows.iter().enumerate() {
+        let id = row.get("id").and_then(|i| i.as_str()).unwrap_or("");
+        let sig = row.get("sig").and_then(|s| s.as_str()).unwrap_or("");
+        let message = format!("qmr1:sig:{id}");
+        let ok = match policy.sig_alg {
+            SigAlg::Hmac => match policy.secret.as_ref() {
+                Some(secret) => crate::append::hmac_hex(secret, &message) == sig,
+                None => false,
+            },
+            SigAlg::Ed25519 => match row.get("sigKeyFp").and_then(|f| f.as_str()) {
+                Some(claimed) => match policy.signers.iter().find(|s| s.key_id == claimed) {
+                    Some(signer) => {
+                        crate::append::ed25519_verify(&signer.public_key_pem, &message, sig)
+                            .unwrap_or(false)
+                    }
+                    None => false,
+                },
+                None => policy.signers.iter().any(|signer| {
+                    crate::append::ed25519_verify(&signer.public_key_pem, &message, sig)
+                        .unwrap_or(false)
+                }),
+            },
+        };
+        if !ok {
+            return (
+                false,
+                Some(format!("the signature at row {index} does not verify")),
+                false,
+            );
+        }
+    }
+    (true, None, true)
 }
 
 fn verify_stone(rows: &[Value], public_key_pem: Option<&str>) -> Verdict {
@@ -144,6 +246,12 @@ fn verify_qmr(rows: &[Value], public_key_pem: Option<&str>) -> Verdict {
             .and_then(|s| s.as_u64())
             .unwrap_or(index as u64 + 1);
         let body = row.get("body").cloned().unwrap_or(Value::Null);
+        let row_prev = row.get("prev").and_then(|p| p.as_str()).unwrap_or("");
+        if row_prev != prev {
+            chain_ok = false;
+            why = Some(format!("prev mismatch at row {index}"));
+            break;
+        }
         let preimage = format!("qmr1:{seq}:{prev}:{}", canonical_json(&body));
         let expected = sha256_hex(preimage.as_bytes());
         let stored = row.get("id").and_then(|i| i.as_str()).unwrap_or("");

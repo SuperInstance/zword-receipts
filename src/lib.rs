@@ -19,17 +19,23 @@
 //! sweep's own coverage and range reports, so a producer cannot drop them by
 //! forgetting.
 
+pub mod append;
 pub mod canon;
 pub mod dialect;
 pub mod hash;
 pub mod model;
+pub mod store;
 pub mod verify;
 
+pub use append::{
+    append_row, validate_row, AppendError, AppendOutcome, ChainPolicy, TrustStore, TrustedSigner,
+};
 pub use dialect::{
     CellLedgerBridge, Chain, Dialect, DialectConfig, EmitContext, Error, Keyring, Result,
     SigningKey, Tier,
 };
 pub use model::{BlindSpot, FunctionObservation, Receipt, SweepSlice};
+pub use store::Store;
 pub use verify::Verdict;
 
 /// Emit a chain for `slice` in the dialect named by `config`.
