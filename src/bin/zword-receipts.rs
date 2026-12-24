@@ -264,6 +264,7 @@ fn vectors(opts: &Options) -> Result<(), String> {
     let symmetric = SigningKey::from_hmac_secret(b"zword-receipts-conformance-secret".to_vec());
 
     let mut summary = Map::new();
+    let mut graph_entry: Option<Value> = None;
     for (name, config_value) in dialects {
         let config = DialectConfig::from_json(&serde_json::to_string(&config_value).unwrap())
             .map_err(|e| e.to_string())?;
@@ -314,6 +315,14 @@ fn vectors(opts: &Options) -> Result<(), String> {
                 serde_json::to_string_pretty(&index).map_err(|e| e.to_string())?,
             )
             .map_err(|e| e.to_string())?;
+            graph_entry = Some(json!({
+                "nodes": index["nodes"].as_array().map(|n| n.len()).unwrap_or(0),
+                "edges": index["edges"].as_array().map(|e| e.len()).unwrap_or(0),
+                "chain": index["chain"],
+                "version": index["version"],
+                "file": "graph.json",
+                "note": "the index of the qmr1 chain; checked by tests/graph.rs and by conformance/verify_graph.py",
+            }));
         }
     }
     // The cellledger vector is produced through the bridge, in the crate
@@ -337,6 +346,9 @@ fn vectors(opts: &Options) -> Result<(), String> {
         );
     }
 
+    if let Some(entry) = graph_entry {
+        summary.insert("graph".to_string(), entry);
+    }
     fs::write(
         out.join("summary.json"),
         serde_json::to_string_pretty(&json!({

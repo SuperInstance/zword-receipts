@@ -13,6 +13,14 @@
       "tier": "sealed",
       "tip": "7817b2fd0ae219272f13f2a914b632e5877258bf1075d8ea09a1fa1b9f79864f"
     },
+    "graph": {
+      "chain": "chain:0ecd531776d69e514bb367c4c9d5999ecbca58f51531a12e4c465ac527aef591",
+      "edges": 48,
+      "file": "graph.json",
+      "nodes": 44,
+      "note": "the index of the qmr1 chain; checked by tests/graph.rs and by conformance/verify_graph.py",
+      "version": "graph-1"
+    },
     "qmr1": {
       "canonical_digest": "89537d68f480eeff387b395d02de4bdddf29bea06bd17a3027f842e0682b4026",
       "rows": 14,
