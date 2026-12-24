@@ -129,6 +129,8 @@ fn a_second_process_verifies_a_published_subject_and_leaves_it_untouched() {
     assert_eq!(last["body"]["signer_role"], json!("verifier"));
 
     // 4. The subject did not move.
+    println!("the subject digest, before and after: {before_digest}");
+    println!("the verdict: {verdict}");
     let after = std::fs::read(&subject_path).expect("the subject is read");
     assert_eq!(
         digest(&after),
