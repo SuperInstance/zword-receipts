@@ -80,7 +80,7 @@ it is checked, not asserted.
 
 ```bash
 # from the registry
-cargo install zword-receipts-mcp --version 0.2.0
+cargo install zword-receipts-mcp --version 0.3.0
 
 # the server needs its own key: a PKCS8 PEM for an open chain, a raw secret
 # for a sealed one

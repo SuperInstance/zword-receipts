@@ -5,7 +5,7 @@
 //! crate exists to avoid.
 
 use crate::append::ChainPolicy;
-use crate::canon::canonical_json;
+use crate::canon::{canonical_json, check_exact};
 use crate::dialect::qmr::SigAlg;
 use crate::dialect::stone;
 use crate::hash::sha256_hex;
@@ -46,11 +46,18 @@ pub fn detect(rows: &[Value]) -> Option<&'static str> {
 
 /// Verify a chain.
 pub fn verify(rows: &[Value], public_key_pem: Option<&str>) -> Verdict {
+    if let Some(refused) = inexact(rows) {
+        return refused;
+    }
     let dialect = detect(rows).unwrap_or("unknown");
     match dialect {
         "stone-v1" => verify_stone(rows, public_key_pem),
         "qmr1" => verify_qmr(rows, public_key_pem),
         "cleanroom-v1" => verify_cleanroom(rows),
+        "cellledger" => refusal(
+            rows,
+            "cellledger chains are not checked here: use quilt-rust's CellLedger::verify_chain",
+        ),
         _ => Verdict {
             dialect: dialect.to_string(),
             chain_ok: false,
@@ -71,11 +78,33 @@ pub fn verify(rows: &[Value], public_key_pem: Option<&str>) -> Verdict {
 /// trusts. The policy says which keys those are, and how the ids and the
 /// signatures are made.
 pub fn verify_with_policy(rows: &[Value], policy: &ChainPolicy) -> Verdict {
+    if let Some(refused) = inexact(rows) {
+        return refused;
+    }
     match detect(rows) {
         Some("qmr1") => verify_qmr_with_policy(rows, policy),
         Some("cleanroom-v1") => verify_cleanroom(rows),
         _ => verify(rows, None),
     }
+}
+
+fn refusal(rows: &[Value], why: &str) -> Verdict {
+    Verdict {
+        dialect: detect(rows).unwrap_or("unknown").to_string(),
+        chain_ok: false,
+        signature_ok: false,
+        covers_tip: false,
+        tip: None,
+        links: rows.len(),
+        why: Some(why.to_string()),
+        signature_why: None,
+    }
+}
+
+/// A chain holding a number without an exact canonical text is not verified.
+fn inexact(rows: &[Value]) -> Option<Verdict> {
+    let why = rows.iter().find_map(|row| check_exact(row).err())?;
+    Some(refusal(rows, &why))
 }
 
 fn verify_qmr_with_policy(rows: &[Value], policy: &ChainPolicy) -> Verdict {
@@ -136,7 +165,7 @@ fn verify_qmr_signatures(rows: &[Value], policy: &ChainPolicy) -> (bool, Option<
         let message = format!("qmr1:sig:{id}");
         let ok = match policy.sig_alg {
             SigAlg::Hmac => match policy.secret.as_ref() {
-                Some(secret) => crate::append::hmac_hex(secret, &message) == sig,
+                Some(secret) => crate::append::hmac_matches(secret, &message, sig),
                 None => false,
             },
             SigAlg::Ed25519 => match row.get("sigKeyFp").and_then(|f| f.as_str()) {
@@ -320,6 +349,11 @@ fn verify_cleanroom(rows: &[Value]) -> Verdict {
             .and_then(|s| s.as_u64())
             .unwrap_or(index as u64 + 1);
         let bytes = row.get("body").and_then(|b| b.as_str()).unwrap_or("");
+        if row.get("prev").and_then(|p| p.as_str()) != Some(prev.as_str()) {
+            chain_ok = false;
+            why = Some(format!("prev mismatch at row {index}"));
+            break;
+        }
         let preimage = format!("cleanroom-v1:{seq}:{prev}:{bytes}");
         let expected = sha256_hex(preimage.as_bytes());
         let stored = row.get("id").and_then(|i| i.as_str()).unwrap_or("");
@@ -353,6 +387,9 @@ fn hex_bytes(text: &str) -> Option<Vec<u8>> {
     let chars: Vec<char> = text.chars().collect();
     for pair in chars.chunks(2) {
         let s: String = pair.iter().collect();
+        if !pair.iter().all(char::is_ascii_hexdigit) {
+            return None;
+        }
         out.push(u8::from_str_radix(&s, 16).ok()?);
     }
     Some(out)

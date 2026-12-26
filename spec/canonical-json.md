@@ -16,6 +16,12 @@ same code.
 5. **Strings** are escaped as JSON escapes: `"` becomes `\"`, `\\` becomes
    `\\\\`, and control characters become `\u00xx`.
 
+## Exact numbers
+
+A whole floating-point value beyond 2^53 - 1 is refused: it cannot be written so
+that every reader recovers the same number. Integers that fit 64 bits are kept
+as integers. Below 1e-6 a float takes exponent form (`1e-7`), as in JavaScript.
+
 ## The writer rule
 
 A row is defined by the fields it carries: **a field that is absent is not a

@@ -23,7 +23,7 @@ use zword_receipts::dialect::SigningKey;
 use crate::server::Server;
 
 const SERVER_NAME: &str = "zword-receipts-mcp";
-const SERVER_VERSION: &str = "0.2.0";
+const SERVER_VERSION: &str = "0.3.0";
 
 fn main() -> ExitCode {
     match run() {

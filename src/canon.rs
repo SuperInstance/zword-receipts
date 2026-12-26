@@ -80,11 +80,41 @@ fn number(n: &serde_json::Number) -> String {
         return u.to_string();
     }
     let f = n.as_f64().unwrap_or(0.0);
-    if f.is_finite() && f == f.trunc() && f.abs() < 1e21 {
-        // JavaScript's JSON.stringify(85.0) is "85".
-        return format!("{}", f as i64);
+    if f == 0.0 {
+        return "0".to_string();
     }
-    n.to_string()
+    // A whole float this large has no exact text that other readers agree on.
+    // `check_exact` refuses it; the exponent form keeps it distinct from every
+    // other number.
+    if f.abs() < 1e-6 || (f == f.trunc() && f.abs() > MAX_EXACT) {
+        return format!("{f:e}");
+    }
+    // `Display` writes the shortest round-trip digits without an exponent, and
+    // a whole float without ".0", as JavaScript does.
+    format!("{f}")
+}
+
+/// The largest whole float that stands for one integer only (2^53 - 1).
+const MAX_EXACT: f64 = 9_007_199_254_740_991.0;
+
+/// Refuse numbers that cannot be written exactly: whole floating-point values
+/// beyond 2^53 - 1. Integers that fit `i64` or `u64` are exact.
+///
+/// JSON numbers with a fraction or exponent are 64-bit floats once parsed, so
+/// digits beyond that precision are already gone before this crate sees them.
+pub fn check_exact(value: &Value) -> Result<(), String> {
+    match value {
+        Value::Number(n) if n.as_i64().is_none() && n.as_u64().is_none() => {
+            let f = n.as_f64().unwrap_or(0.0);
+            if f == f.trunc() && f.abs() > MAX_EXACT {
+                return Err(format!("the number {f:e} cannot be written exactly"));
+            }
+            Ok(())
+        }
+        Value::Array(items) => items.iter().try_for_each(check_exact),
+        Value::Object(map) => map.values().try_for_each(check_exact),
+        _ => Ok(()),
+    }
 }
 
 /// Remove null-valued fields, recursively. The writer rule: a row is defined by

@@ -54,6 +54,9 @@ pub fn emit_with_bridge(
     bridge: Option<Box<dyn CellLedgerBridge>>,
 ) -> Result<Chain> {
     let dialect = config.build(key)?;
+    for receipt in slice.receipts() {
+        canon::check_exact(&receipt.content()).map_err(Error::Format)?;
+    }
     let mut ctx = EmitContext {
         producer: config.producer().to_string(),
         key: key.clone(),
