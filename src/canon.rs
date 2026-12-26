@@ -86,12 +86,37 @@ fn number(n: &serde_json::Number) -> String {
     // A whole float this large has no exact text that other readers agree on.
     // `check_exact` refuses it; the exponent form keeps it distinct from every
     // other number.
-    if f.abs() < 1e-6 || (f == f.trunc() && f.abs() > MAX_EXACT) {
+    if f.abs() < 1e-6 {
+        return n.to_string();
+    }
+    if f == f.trunc() && f.abs() > MAX_EXACT {
         return format!("{f:e}");
     }
-    // `Display` writes the shortest round-trip digits without an exponent, and
-    // a whole float without ".0", as JavaScript does.
-    format!("{f}")
+    // `serde_json` picks the same shortest digits as JavaScript, ties going to
+    // the even one; Rust's `Display` does not. Only the layout differs.
+    plain_decimal(&n.to_string())
+}
+
+/// Write `serde_json`'s float text without an exponent and without ".0".
+fn plain_decimal(text: &str) -> String {
+    let (mantissa, exponent) = text.split_once(['e', 'E']).unwrap_or((text, "0"));
+    let mantissa = mantissa.strip_suffix(".0").unwrap_or(mantissa);
+    let (sign, mantissa) = match mantissa.strip_prefix('-') {
+        Some(rest) => ("-", rest),
+        None => ("", mantissa),
+    };
+    let (whole, fraction) = mantissa.split_once('.').unwrap_or((mantissa, ""));
+    let digits = format!("{whole}{fraction}");
+    let point = whole.len() as i64 + exponent.parse::<i64>().unwrap_or(0);
+    let len = digits.len() as i64;
+    if point <= 0 {
+        format!("{sign}0.{}{digits}", "0".repeat((-point) as usize))
+    } else if point >= len {
+        format!("{sign}{digits}{}", "0".repeat((point - len) as usize))
+    } else {
+        let (a, b) = digits.split_at(point as usize);
+        format!("{sign}{a}.{b}")
+    }
 }
 
 /// The largest whole float that stands for one integer only (2^53 - 1).

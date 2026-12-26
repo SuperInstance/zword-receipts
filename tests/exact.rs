@@ -13,8 +13,23 @@ fn js(f: f64) -> String {
     }
     let e = format!("{:e}", f.abs());
     let (mantissa, exp) = e.split_once('e').unwrap();
-    let digits = mantissa.replace('.', "");
+    let mut digits = mantissa.replace('.', "");
     let exp: i32 = exp.parse().unwrap();
+    // When `f` lies exactly half way between two shortest texts, Rust takes the
+    // upper one and JavaScript the even one.
+    let exact = format!("{:.800e}", f.abs());
+    let tail = exact.split_once('e').unwrap().0.replace('.', "");
+    let tail = tail[digits.len() - 1..].trim_end_matches('0');
+    let last = digits.as_bytes()[digits.len() - 1] - b'0';
+    if tail.len() == 2 && tail.ends_with('5') && last % 2 == 1 && tail.as_bytes()[0] - b'0' < last {
+        digits.pop();
+        digits.push(char::from(b'0' + last - 1));
+    }
+    let mantissa = if digits.len() > 1 {
+        format!("{}.{}", &digits[..1], &digits[1..])
+    } else {
+        digits.clone()
+    };
     let body = if exp < -6 {
         format!("{mantissa}e{exp}")
     } else if exp < 0 {
