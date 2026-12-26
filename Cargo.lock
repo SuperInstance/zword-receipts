@@ -2264,7 +2264,7 @@ checksum = "29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b"
 
 [[package]]
 name = "zword-receipts"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "ed25519-dalek",
  "hmac",
@@ -2286,7 +2286,7 @@ dependencies = [
 
 [[package]]
 name = "zword-receipts-mcp"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "serde_json",
  "zword-receipts",

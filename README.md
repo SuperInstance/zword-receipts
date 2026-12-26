@@ -8,6 +8,12 @@ conformance vectors in [`vectors/`](vectors/). This crate is one implementation
 of them; a second implementation in another language is a **conformance
 target, not a port**, and the vectors are how it is checked.
 
+## Install
+
+```sh
+cargo add zword-receipts
+```
+
 ## The dialects
 
 | dialect | tier | what it is |
@@ -16,6 +22,18 @@ target, not a port**, and the vectors are how it is checked.
 | `qmr1` | sealed or open | five-field receipts: `{seq, prev, body, id, sig}`. An hmac signature is sealed by construction; ed25519 can be open |
 | `cellledger` | open | **delegated** to `quilt-rust`'s own `CellLedger` — the layer never reimplements its seal |
 | `cleanroom-v1` | sealed, always | hashes the literal bytes the row carries, so it has **no canonicalisation rule** to get wrong |
+
+## What a chain alone cannot show
+
+A chain shows that its rows were not edited or reordered. It does not show that
+rows were not cut off the end: a shortened chain verifies. The verifier reports
+`links` (the number of rows) and `tip` (the last hash); record them somewhere
+else and compare. It also does not show that a whole chain was not rewritten by
+someone who holds the signing key. In `stone-v1`, annotation rows are not linked
+into the chain and can be added or removed.
+
+`cellledger` chains are not checked by this verifier; use quilt-rust's
+`CellLedger::verify_chain`.
 
 ## The blind-spot rows are not optional
 
@@ -133,3 +151,7 @@ Python reader the join lab published.
 ## Licence
 
 MIT. Copyright (c) 2026 Casey Digennaro.
+
+## Version history
+
+See crates.io for releases and CHANGELOG.md for what changed.

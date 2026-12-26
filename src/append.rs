@@ -237,6 +237,9 @@ pub fn validate_row(
             "body.kind must be a non-empty string",
         ));
     }
+    if let Err(why) = crate::canon::check_exact(receipt) {
+        return Err(AppendError::new("E_BODY_INVALID", why));
+    }
     let expected_seq = rows.len() as u64 + 1;
     if seq != expected_seq {
         return Err(AppendError::at(
@@ -323,7 +326,7 @@ fn verify_signature(
                     seq,
                 ));
             };
-            if hmac_hex(secret, &message) != sig {
+            if !hmac_matches(secret, &message, sig) {
                 return Err(AppendError::at(
                     "E_BAD_SIGNATURE",
                     "the HMAC over the id does not match - the wrong secret, or an altered id",
@@ -435,6 +438,21 @@ pub fn hmac_hex(secret: &[u8], message: &str) -> String {
         .iter()
         .map(|b| format!("{b:02x}"))
         .collect()
+}
+
+/// Check a lowercase-hex hmac-sha256, comparing in constant time.
+pub(crate) fn hmac_matches(secret: &[u8], message: &str, sig_hex: &str) -> bool {
+    use hmac::{Hmac, Mac};
+    use sha2::Sha256;
+    if !is_lower_hex(sig_hex, 64) {
+        return false;
+    }
+    let Some(bytes) = hex_bytes(sig_hex) else {
+        return false;
+    };
+    let mut mac = <Hmac<Sha256>>::new_from_slice(secret).expect("hmac takes a key of any length");
+    mac.update(message.as_bytes());
+    mac.verify_slice(&bytes).is_ok()
 }
 
 /// Verify an ed25519 signature over a message, given the signers public PEM.

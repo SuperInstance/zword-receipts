@@ -80,11 +80,66 @@ fn number(n: &serde_json::Number) -> String {
         return u.to_string();
     }
     let f = n.as_f64().unwrap_or(0.0);
-    if f.is_finite() && f == f.trunc() && f.abs() < 1e21 {
-        // JavaScript's JSON.stringify(85.0) is "85".
-        return format!("{}", f as i64);
+    if f == 0.0 {
+        return "0".to_string();
     }
-    n.to_string()
+    // A whole float this large has no exact text that other readers agree on.
+    // `check_exact` refuses it; the exponent form keeps it distinct from every
+    // other number.
+    if f.abs() < 1e-6 {
+        return n.to_string();
+    }
+    if f == f.trunc() && f.abs() > MAX_EXACT {
+        return format!("{f:e}");
+    }
+    // `serde_json` picks the same shortest digits as JavaScript, ties going to
+    // the even one; Rust's `Display` does not. Only the layout differs.
+    plain_decimal(&n.to_string())
+}
+
+/// Write `serde_json`'s float text without an exponent and without ".0".
+fn plain_decimal(text: &str) -> String {
+    let (mantissa, exponent) = text.split_once(['e', 'E']).unwrap_or((text, "0"));
+    let mantissa = mantissa.strip_suffix(".0").unwrap_or(mantissa);
+    let (sign, mantissa) = match mantissa.strip_prefix('-') {
+        Some(rest) => ("-", rest),
+        None => ("", mantissa),
+    };
+    let (whole, fraction) = mantissa.split_once('.').unwrap_or((mantissa, ""));
+    let digits = format!("{whole}{fraction}");
+    let point = whole.len() as i64 + exponent.parse::<i64>().unwrap_or(0);
+    let len = digits.len() as i64;
+    if point <= 0 {
+        format!("{sign}0.{}{digits}", "0".repeat((-point) as usize))
+    } else if point >= len {
+        format!("{sign}{digits}{}", "0".repeat((point - len) as usize))
+    } else {
+        let (a, b) = digits.split_at(point as usize);
+        format!("{sign}{a}.{b}")
+    }
+}
+
+/// The largest whole float that stands for one integer only (2^53 - 1).
+const MAX_EXACT: f64 = 9_007_199_254_740_991.0;
+
+/// Refuse numbers that cannot be written exactly: whole floating-point values
+/// beyond 2^53 - 1. Integers that fit `i64` or `u64` are exact.
+///
+/// JSON numbers with a fraction or exponent are 64-bit floats once parsed, so
+/// digits beyond that precision are already gone before this crate sees them.
+pub fn check_exact(value: &Value) -> Result<(), String> {
+    match value {
+        Value::Number(n) if n.as_i64().is_none() && n.as_u64().is_none() => {
+            let f = n.as_f64().unwrap_or(0.0);
+            if f == f.trunc() && f.abs() > MAX_EXACT {
+                return Err(format!("the number {f:e} cannot be written exactly"));
+            }
+            Ok(())
+        }
+        Value::Array(items) => items.iter().try_for_each(check_exact),
+        Value::Object(map) => map.values().try_for_each(check_exact),
+        _ => Ok(()),
+    }
 }
 
 /// Remove null-valued fields, recursively. The writer rule: a row is defined by
